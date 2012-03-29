@@ -1,5 +1,6 @@
 # English
 Meta's design is from apache kafka,so if you are interested in meta implementation,you should read kafka's desgin document at first:
+
 * [Kafka design](http://incubator.apache.org/kafka/design.html)
 
 # Chinese
