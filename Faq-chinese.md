@@ -5,12 +5,6 @@
 * 定义一个topic为`*`
 * 消息生产者设置默认topic为`*`，设置的方法是`MessageProducer`的`setDefaultTopic`方法:
     
-     /**
-      * 设置发送消息的默认topic，当发送的message的topic没有找到可用broker和分区的时候，选择这个默认topic指定的broker发送
-      * 。调用本方法会自动publish此topic。
-      * 
-      * @param topic
-      */
      public void setDefaultTopic(String topic);
 
 但是Message的topic即可为任意topic。
