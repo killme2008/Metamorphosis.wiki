@@ -19,7 +19,7 @@ meta提供类似mysql主从复制的异步复制和同步功能，分别对应�
     slaveId=0
 
     #作为slave启动时向master订阅消息的group,如果没配置则默认为meta-slave-group
-    #建议使用默认值
+    #不同的slaveId请使用不同的group
     slaveGroup=meta-slave-group
 
     #slave数据同步的最大延时,单位毫秒	
@@ -28,6 +28,7 @@ meta提供类似mysql主从复制的异步复制和同步功能，分别对应�
 配置参数的含义请自己看注释。可见，一个master可以复制到多个slave。
 
 3.执行下列命令启动slave:
+
     sh meta-server-start.sh -f ../conf/server.properties -Fmetaslave=../conf/async_slave.properties
 
 
