@@ -9,9 +9,9 @@ meta提供类似mysql主从复制的异步复制和同步功能，分别对应�
 
 #异步复制配置
 
-假设你已经根据如何开始这份文档配置了一台broker服务器，并且配置了一个topic为`test`，现在你希望test能复制到另一台slave broker上来保证消息数据的高可用。你可以这样做：
+假设你已经根据[如何开始](https://github.com/killme2008/Metamorphosis/wiki/%E5%A6%82%E4%BD%95%E5%BC%80%E5%A7%8B)这份文档配置了一台broker服务器，并且配置了一个topic为`test`，现在你希望test能复制到另一台slave broker上来保证消息数据的高可用。你可以这样做：
 
-1.首先，你需要部署一个新的broker，具体仍然参照[如何开始]这份文档，配置server.ini从master broker拷贝一份，特别注意，一定要保证brokerId的一致，其次是对topic列表根据你的要求做删减，去除不准备参与复制的topic。
+1.首先，你需要部署一个新的broker，具体仍然参照[如何开始](https://github.com/killme2008/Metamorphosis/wiki/%E5%A6%82%E4%BD%95%E5%BC%80%E5%A7%8B)这份文档，配置server.ini从master broker拷贝一份，特别注意，一定要保证brokerId的一致，其次是对topic列表根据你的要求做删减，去除不准备参与复制的topic。
 
 2.其次，配置slave文件。编辑conf/async_slave.properties：
     
@@ -30,7 +30,6 @@ meta提供类似mysql主从复制的异步复制和同步功能，分别对应�
 3.执行下列命令启动slave:
 
     sh meta-server-start.sh -f ../conf/server.properties -Fmetaslave=../conf/async_slave.properties
-
 
 
 
