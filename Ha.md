@@ -35,10 +35,10 @@ meta提供类似mysql主从复制的异步复制和同步功能，分别对应�
 
 ##异步复制的局限
 
-* 异步复制只能复制在slave的server.ini中配置并且在master中存在的topic，没有配置则无法复制。
+* 异步复制只能复制在slave的server.ini中配置并且在master中存在的topic，没有配置则无法复制。因此，在master新增topic的情况下，slave是无法自动感知到新的topic，需要修改slave配置并重新热加载或者重启slave来处理。
 * 异步复制有延迟，虽然可以通过设定`slaveMaxDelayInMills`来控制延迟。
 
-###异步复制的故障处理
+##异步复制的故障处理
 
 * Master永久故障： 将slave作为master启动，只要去除驱动参数中的`-Fmetaslave=../conf/async_slave.properties`即可。
 * Slave永久故障：  启动新的broker并配置作为master新的slave启动。
