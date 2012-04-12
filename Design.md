@@ -8,6 +8,10 @@ Meta的设计是遵循kafka的设计的，因此如果你对meta的实现感兴�
 
 * [Kafka design](http://incubator.apache.org/kafka/design.html)
 
+一份网友提供的源码分析文档，很不错。
+
+* [源码分析(by netcomm)](wiki/源码分析)
+
 Meta还有一部分独有的功能，如同步和异步复制等，我会后续说明。
 
 ##Meta事务功能设计
