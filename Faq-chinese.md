@@ -5,7 +5,9 @@
 * 定义一个topic为`*`
 * 消息生产者设置默认topic为`*`，设置的方法是`MessageProducer`的`setDefaultTopic`方法:
 
+   
     public void setDefaultTopic(String topic);
+
 
 但是Message的topic即可为任意topic。
 
