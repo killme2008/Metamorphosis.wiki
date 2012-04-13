@@ -27,6 +27,6 @@
 
 # Committers & Contributors
 
-* Dennis Zhuang
-* wuhua
-* netcomm
+* [Dennis Zhuang](https://github.com/killme2008)
+* [Wuhua](https://github.com/wq163)
+* [netcomm](https://github.com/netcomm)
