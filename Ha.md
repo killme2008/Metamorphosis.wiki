@@ -46,6 +46,10 @@ meta提供类似mysql主从复制的异步复制和同步功能，分别对应�
 * Slave永久故障：  启动新的broker并配置作为master新的slave启动。
 
 
+#同步复制配置
+
+TODO
+
 
 
 
