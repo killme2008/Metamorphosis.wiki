@@ -6,6 +6,7 @@ Welcome to the Metamorphosis wiki!
 #中文
 * [介绍](wiki/介绍)
 * [基础概念和术语定义](wiki/概念和术语)
+* [消息的可靠性、顺序和重复](wiki/消息的可靠性、顺序和重复)
 * [如何开始](wiki/%E5%A6%82%E4%BD%95%E5%BC%80%E5%A7%8B)
 * [简单例子](wiki/简单例子)
 * [服务端配置管理](wiki/配置管理)
