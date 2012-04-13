@@ -1,4 +1,3 @@
-
 #Committer & Contributor
 
 如果你想作为meta的一名开发者和贡献者，参与和帮助meta的发展，请联系我 killme2008@gmail.com（邮箱和gtalk）。
@@ -24,4 +23,4 @@
 * Maven2 or Maven3
 * git
 * Mac osx or linux platform,MS windows with cygwin is also ok.
-* [Eclipse source formater]()
+* [Eclipse source formatter](https://github.com/killme2008/Metamorphosis/blob/master/developer/code%20fomatter.xml)
