@@ -10,6 +10,7 @@ Welcome to the Metamorphosis wiki!
 * [如何开始](wiki/%E5%A6%82%E4%BD%95%E5%BC%80%E5%A7%8B)
 * [简单例子](wiki/简单例子)
 * [服务端配置管理](wiki/配置管理)
+* [集群和负载均衡](wiki/集群和负载均衡)
 * [高可用配置(异步复制和同步复制)](wiki/HA)
 * [路线图](wiki/roadmap)
 * [FAQ](wiki/Faq-chinese)
