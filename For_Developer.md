@@ -23,4 +23,4 @@
 * Maven2 or Maven3
 * git
 * Mac osx or linux platform,MS windows with cygwin is also ok.
-* [Eclipse source formatter](https://github.com/killme2008/Metamorphosis/blob/master/developer/code%20fomatter.xml)
+* [Eclipse source formatter](https://github.com/killme2008/Metamorphosis/blob/master/developer/code%20fomatter.xml)，导入Eclipse指定使用名为metamorphosis的formatter。
