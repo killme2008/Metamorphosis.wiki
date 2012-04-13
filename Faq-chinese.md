@@ -1,4 +1,3 @@
-
 ##采用pull模型，消息的实时性有保证吗？ 
 
 Metamorphosis在消费端采用pull的模型，consumer主动去broker拉取数据，而不是类似notify那样由broker主动push数据给消费者。可能很多人担心采用pull模型后，会不会消息的实时性降低了，从发送到消费的整个时间周期拉长了。
