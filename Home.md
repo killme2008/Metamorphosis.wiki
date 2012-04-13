@@ -9,10 +9,14 @@ Welcome to the Metamorphosis wiki!
 * [简单例子](wiki/简单例子)
 * [服务端配置管理](wiki/配置管理)
 * [高可用配置(异步复制和同步复制)](wiki/HA)
-* [设计](wiki/design)
 * [官方手册(word文档)](http://code.taobao.org/p/metamorphosis/file/2154/%E8%AF%A6%E7%BB%86%E6%89%8B%E5%86%8C.docx)
 * [路线图](wiki/roadmap)
 * [FAQ](wiki/Faq-chinese)
+
+#Developer
+
+* [参与贡献](wiki/For_Developer)
+* [设计](wiki/design)
 
 #关联项目
 
