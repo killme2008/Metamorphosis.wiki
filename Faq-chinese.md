@@ -30,6 +30,17 @@ Metamorphosis在消费端采用pull的模型，consumer主动去broker拉取数�
 * 保证`*`的`numPartitions`跟[system]模块配置的一致，生产者发送的任意topic都将默认使用[system]配置的分区数，而发送端在发送前选择分区依赖的是`*`的分区数，因此需要保证两者相等。
 * 消息生产者设置默认topic为`*`，设置的方法是`MessageProducer`的`setDefaultTopic`方法,但是Message的topic即可为任意topic。
 
+##如何配置服务器集群？
+
+Broker集群配置非常容易，假设你已经按照如何开始和服务器配置管理配置好并启用了你第一台broker,某一天你发现这个单台broker无法支撑更大的消息量，那么你可能就需要引入更多的broker作为集群来提供服务，你要做的事情很简单：
+
+* 拷贝broker1的配置文件conf/server.ini到新的broker,假设为broker2。
+* 修改broker2的server.ini,只要修改brokerId为另一个区分broker1的值即可
+* 启动broker2，这样一来broker2将和broker1组成一个服务器集群
+* 在这个过程中你不需要重启任何现有的服务，包括生产者、消费者和broker1，他们都将自动感知到新的broker2
+
+可见，配置一个集群唯一要做的就是使用同一份配置文件并定义不同的brokerId即可。
+
 ##如何配置异步复制？
 
 参考[HA复制配置](https://github.com/killme2008/Metamorphosis/wiki/HA)
