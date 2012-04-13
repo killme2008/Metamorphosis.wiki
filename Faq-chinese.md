@@ -35,7 +35,7 @@ Metamorphosis在消费端采用pull的模型，consumer主动去broker拉取数�
 Broker集群配置非常容易，假设你已经按照如何开始和服务器配置管理配置好并启用了你第一台broker,某一天你发现这个单台broker无法支撑更大的消息量，那么你可能就需要引入更多的broker作为集群来提供服务，你要做的事情很简单：
 
 * 拷贝broker1的配置文件conf/server.ini到新的broker,假设为broker2。
-* 修改broker2的server.ini,只要修改brokerId为另一个区分broker1的值即可
+* 修改broker2的server.ini中的brokerId配置,赋一个区别于broker1的brokerId。
 * 启动broker2，这样一来broker2将和broker1组成一个服务器集群
 * 在这个过程中你不需要重启任何现有的服务，包括生产者、消费者和broker1，他们都将自动感知到新的broker2
 
