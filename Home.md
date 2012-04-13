@@ -20,6 +20,7 @@ Welcome to the Metamorphosis wiki!
 
 * [参与贡献](wiki/For_Developer)
 * [设计](wiki/design)
+* [通讯协议](wiki/协议)
 
 #关联项目
 
