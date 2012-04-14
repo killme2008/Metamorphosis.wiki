@@ -20,9 +20,13 @@ Welcome to the Metamorphosis wiki!
 * [官方手册(word文档)](http://code.taobao.org/p/metamorphosis/file/2154/%E8%AF%A6%E7%BB%86%E6%89%8B%E5%86%8C.docx)
 * [谁在使用meta？](wiki/who-is-using-meta)
 
-#Mailist
+#Mailist(邮件列表)
+如果你想得到使用上的帮助，请加入用户邮件列表：
 
 * [metaq-user-maillist](https://groups.google.com/group/metaq?hl=zh-CN)
+
+如果你是meta的开发者或者关心meta的开发情况，请加入：
+
 * [metaq-developer-maillist]()
 
 #Developer
