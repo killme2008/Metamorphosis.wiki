@@ -1,6 +1,7 @@
 ##采用pull模型，消息的实时性有保证吗？ 
 
-Metamorphosis在消费端采用pull的模型，consumer主动去broker拉取数据，而不是类似notify那样由broker主动push数据给消费者。可能很多人担心采用pull模型后，会不会消息的实时性降低了，从发送到消费的整个时间周期拉长了。
+Metamorphosis在消费端采用pull的模型，consumer主动去broker拉取数据，而不是类似大多数MQ那样由broker主动push数据给消费者。可能很多人担心采用pull模型后，会不会消息的实时性降低了，从发送到消费的整个时间周期拉长了。
+
 实际上，meta中消息的实时性受很多因素影响，不能简单地说实时性一定会降低，主要影响因素如下
 
 * broker上配置的批量force消息的阈值，默认是1000条force一次。这个值越大，则实时性越低。
@@ -16,6 +17,7 @@ Metamorphosis在消费端采用pull的模型，consumer主动去broker拉取数�
 不同环境使用不同的zookeeper即可实现隔离，或者使用同一个zookeeper集群，但是设置不同的zkRoot(zk根路径名)也可以实现隔离。
 
 ##如何保证消息不丢？
+
 * Meta的所有消息都将写入磁盘，没有区分所谓持久消息和非持久消息，所有消息都是持久的
 * 生产者在发送消息的时候，服务端只在将消息写入磁盘的情况下才会返回应答给生产者告知消息写入成功
 * 消费者在消费消息后，消息也不会删除，而是按照设定的过期处理策略进行批量处理，与任何消费者无关。消费者可在任何时候进行消费，也就是没有区分持久订阅和非持久订阅，都是持久订阅。
@@ -35,7 +37,7 @@ Metamorphosis在消费端采用pull的模型，consumer主动去broker拉取数�
 Broker集群配置非常容易，假设你已经按照如何开始和服务器配置管理配置好并启用了你第一台broker,某一天你发现这个单台broker无法支撑更大的消息量，那么你可能就需要引入更多的broker作为集群来提供服务，你要做的事情很简单：
 
 * 拷贝broker1的配置文件conf/server.ini到新的broker,假设为broker2。
-* 修改broker2的server.ini中的brokerId配置,赋一个区别于broker1的brokerId。
+* 修改broker2的server.ini中的brokerId配置,赋一个不同于broker1的brokerId。
 * 启动broker2，这样一来broker2将和broker1组成一个服务器集群
 * 在这个过程中你不需要重启任何现有的服务，包括生产者、消费者和broker1，他们都将自动感知到新的broker2
 
