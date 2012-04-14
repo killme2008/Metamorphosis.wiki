@@ -27,7 +27,7 @@ Welcome to the Metamorphosis wiki!
 
 如果你是meta的开发者或者关心meta的开发情况，请加入：
 
-* [metaq-developer-maillist]()
+* [metaq-developer-maillist](https://groups.google.com/forum/?hl=zh-CN&fromgroups#!forum/meta-developer)
 
 #Developer
 
