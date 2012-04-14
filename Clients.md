@@ -14,5 +14,4 @@ Meta自带了Java客户端，maven引用：
 
 ##Python
 
-* meta-python: 暂时只支持发送消息功能
-
+* [meta-python](https://github.com/killme2008/meta-python): 暂时只支持发送消息功能
