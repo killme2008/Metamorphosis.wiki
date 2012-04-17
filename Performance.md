@@ -10,6 +10,7 @@
 
 * JDK6
 * RedHat 5.x
+* Metaq java client
 
 #场景
 
