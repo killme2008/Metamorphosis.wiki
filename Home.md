@@ -19,6 +19,7 @@ Welcome to the Metamorphosis wiki!
 * [最佳实践](wiki/最佳实践)
 * [官方手册(word文档)](http://code.taobao.org/p/metamorphosis/file/2154/%E8%AF%A6%E7%BB%86%E6%89%8B%E5%86%8C.docx)
 * [谁在使用meta？](wiki/who-is-using-meta)
+* [性能测试](wiki/performance)
 
 #Mailist(邮件列表)
 如果你想得到使用上的帮助，请加入用户邮件列表：
