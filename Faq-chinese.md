@@ -43,6 +43,10 @@ Broker集群配置非常容易，假设你已经按照如何开始和服务器�
 
 可见，配置一个集群唯一要做的就是使用同一份配置文件并定义不同的brokerId即可。
 
+##生产者重复publish同一个topic会影响性能吗？
+
+不会，因为pusblish内部有做缓存，如果判断是重复publish会立刻返回。
+
 ##如何配置异步复制？
 
 参考[HA复制配置](https://github.com/killme2008/Metamorphosis/wiki/HA)
