@@ -2,8 +2,8 @@
 
 #硬件
 
-* CPU 8核 intel
-* 内存 16G
+* CPU 16核 intel
+* 内存 24G
 * 磁盘 SAS 15000转，RAID 10
 
 #软件
