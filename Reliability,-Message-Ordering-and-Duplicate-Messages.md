@@ -15,6 +15,7 @@ Since the operation system, linux for example, has a layer called page cache,  a
 
 Thus, even emergency unfortunately happens (e.g. power cut off),  Metamorphosis is able to guaranteed at most 1000 pieces of messages loss in 10 secs. Anyway, you can even get zero message lost through configuration adjustment.
 
+### Reliability Assurance of Consumers
 ## Message Ordering 
 
 
