@@ -3,13 +3,11 @@
 ## Reliability
 Reliability is guaranteed by Metamorphosis through all the process between client side and server side.
 ### Reliability Assurance of Producers
-
-### Reliability Assurance of Servers
+After one piece of message was sent by the producer, a SendResult should return. If the value of isSuccess is true,  that means message is confirmed to been received and persisted by the server. 
 
 ## Message Ordering 
 
 ## Duplicate Messages
-
 
 ###生产者的可靠性保证 
 消息生产者发送消息后返回SendResult，如果isSuccess返回为true,则表示消息已经确认发送到服务器并被服务器接收存储。整个发送过程是一个同步的过程。保证消息送达服务器并返回结果。
