@@ -6,7 +6,7 @@ Reliability is guaranteed by Metamorphosis through all the process between clien
 As long as one piece of message is sent by the producer, a SendResult will return. If the value of isSuccess is true,  that means the message is confirmed to been received and persisted by the server. The whole process is synchronous. Metamorphosis makes sure that message be delivered to the server side and returns a result. 
 
 ### Reliability Assurance of Servers
-Once the server receives a message sent by a producer, 校验(checksum??).  Therefore, it is guaranteed that each  message successfully sent to the server side be flushed into a persistent storage.
+Once the server receives a message sent by a producer, 校验(checksum??).  Therefore, it is guaranteed that the  message successfully sent to the server side be flushed into a persistent storage.
 
 Since the operation system, linux for example, has a layer called page cache,  a successful writing doesn't equal the data reaches the hard disk. Metamorphosis provides two configuration options to let the message data be flushed into persistent devices.
 
