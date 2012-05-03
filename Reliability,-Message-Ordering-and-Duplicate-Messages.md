@@ -2,9 +2,9 @@
 
 ## Reliability
 Reliability is guaranteed by Metamorphosis through all the process between client side and server side.
-### Reliability Assurance of Producer
+### Reliability Assurance of Producers
 
-### Reliability Assurance of Server
+### Reliability Assurance of Servers
 
 ## Message Ordering 
 
