@@ -3,7 +3,7 @@
 ## Reliability
 Reliability is guaranteed by Metamorphosis through all the process between client side and server side.
 ### Reliability Assurance of Producers
-As long as one piece of message is sent by the producer, a SendResult should return. If the value of isSuccess is true,  that means the message is confirmed to been received and persisted by the server. The whole process is synchronous. Metamorphosis makes sure that message be delivered to the server side and returns a result. 
+As long as one piece of message is sent by the producer, a SendResult will return. If the value of isSuccess is true,  that means the message is confirmed to been received and persisted by the server. The whole process is synchronous. Metamorphosis makes sure that message be delivered to the server side and returns a result. 
 
 ## Message Ordering 
 Once the server receive a message sent by a producer, 校验(checksum??).  Therefore, it is guaranteed that each  message successfully sent to the server side be flushed into a persistent storage.
