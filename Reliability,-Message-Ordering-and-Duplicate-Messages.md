@@ -8,7 +8,7 @@ As long as one piece of message is sent by the producer, a SendResult will retur
 ### Reliability Assurance of Servers
 Once the server receives a message sent by a producer, 校验(checksum??).  Therefore, it is guaranteed that each  message successfully sent to the server side be flushed into a persistent storage.
 
-Since the operation system, say linux kernel, has a layer called page cache,  a successful writing doesn't equal the data is in the hard disk. Metamorphosis provides two configuration options to let the message data be flushed into persistent devices.
+Since the operation system, linux for example, has a layer called page cache,  a successful writing doesn't equal the data is in the hard disk. Metamorphosis provides two configuration options to let the message data be flushed into persistent devices.
 
 * Once a specific number (1000 by default) pieces of message be received, make a force。
 * Once a specific number (10   by default) of secs passed,  make a force。
