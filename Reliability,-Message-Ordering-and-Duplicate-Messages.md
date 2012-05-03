@@ -1,5 +1,7 @@
-# Reliability
+# Reliability, Message Ordering and Duplicate Messages
 
-# Message Ordering 
 
-# Duplicate Messages
+## Reliability
+## Message Ordering 
+
+## Duplicate Messages
