@@ -8,6 +8,10 @@ As long as one piece of message is sent by the producer, a SendResult will retur
 ### Reliability Assurance of Servers
 Once the server receives a message sent by a producer, 校验(checksum??).  Therefore, it is guaranteed that each  message successfully sent to the server side be flushed into a persistent storage.
 
+Since the operation system, say linux kernel, has a layer called page cache,  a successful writing doesn't equal the data is in the hard disk. Metamorphosis provides two configuration options to let the message data be flushed into persistent devices.
+
+* Once a specific number (1000 by default) pieces of message be received, make a force。
+* Once a specific number (10   by default) of secs passed,  make a force。
 
 ## Message Ordering 
 
@@ -16,11 +20,6 @@ Once the server receives a message sent by a producer, 校验(checksum??).  Ther
 
 ###生产者的可靠性保证 
 消息生产者发送消息后返回SendResult，如果isSuccess返回为true,则表示消息已经确认发送到服务器并被服务器接收存储。整个发送过程是一个同步的过程。保证消息送达服务器并返回结果。
-
-Since the operation system, say linux kernel, has a layer called page cache,  a successful writing doesn't equal the data is in the hard disk. Metamorphosis provides two configuration options to let the message data be flushed into persistent devices.
-
-* Once a specific number (1000 by default) pieces of message be received, make a force。
-* Once a specific number (10   by default) of secs passed,  make a force。
 
 ###服务器的可靠性保证 
 消息生产者发送的消息，meta服务器收到后在做必要的校验和检查之后的第一件事就是写入磁盘，写入成功之后返回应答给生产者。因此，可以确认每条发送结果为成功的消息服务器都是写入磁盘的。
