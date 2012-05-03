@@ -10,10 +10,10 @@ Once the server receives a message sent by a producer, 校验(checksum??).  Ther
 
 Since the operation system, linux for example, has a layer called page cache,  a successful writing doesn't equal the data reaches the hard disk. Metamorphosis provides two configuration options to let the message data be flushed into persistent devices.
 
-* Once a specific number (1000 by default) pieces of message be received, make a force。
+* Once a specific number (1000 by default) of messages be received, make a force。
 * Once a specific number (10   by default) of secs passed,  make a force。
 
-Thus, even emergency unfortunately happens (e.g. power cut off),  Metamorphosis is able to guaranteed at most 1000 pieces of message loss in 10 secs. Anyway, you can even get zero message lost through configuration adjustment.
+Thus, even emergency unfortunately happens (e.g. power cut off),  Metamorphosis is able to guaranteed at most 1000 pieces of messages loss in 10 secs. Anyway, you can even get zero message lost through configuration adjustment.
 
 ## Message Ordering 
 
