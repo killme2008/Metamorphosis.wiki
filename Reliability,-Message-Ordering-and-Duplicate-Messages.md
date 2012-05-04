@@ -3,7 +3,7 @@
 ## Reliability
 Reliability is guaranteed by Metamorphosis through all the process between client side and server side.
 ### Reliability Assurance of Producers
-As long as one piece of message is sent by the producer, a SendResult will return. If the value of isSuccess is true,  that means the message is confirmed to been received and persisted by the server. The whole process is synchronous. Metamorphosis makes sure that message be delivered to the server side and returns a result. 
+As long as one piece of message is sent by the producer, a `SendResult` will return. If the value of `isSuccess` is true,  that means the message is confirmed to been received and persisted by the server. The whole process is synchronous. Metamorphosis makes sure that message be delivered to the server side and returns a result. 
 
 ### Reliability Assurance of Servers
 Once the server receives a message sent by a producer, 校验(checksum??).  Therefore, it is guaranteed that the  message successfully sent to the server side be flushed into a persistent storage.
@@ -13,9 +13,11 @@ Since the operation system, linux for example, has a layer called page cache,  a
 * Once a specific number (1000 by default) of messages be received, make a force。
 * Once a specific number (10   by default) of secs passed,  make a force。
 
-Thus, even emergency unfortunately happens (e.g. power cut off),  Metamorphosis is able to guaranteed at most 1000 pieces of messages loss in 10 secs. Anyway, you can even get zero message lost through configuration adjustment.
+Thus, even emergency unfortunately happens (e.g. power cut off),  Metamorphosis is able to guaranteed at most 1000 pieces of messages loss in 10 secs. However, you can even get zero message lost through configuration adjustment.
 
 ### Reliability Assurance of Consumers
+消息的消费者是一条接着一条地消费消息，只有在成功消费一条消息后才会接着消费下一条。如果在消费某条消息失败（如异常），则会尝试重试消费这条消息（默认最大5次），超过最大次数后仍然无法消费，则将消息存储在消费者的本地磁盘，由后台线程继续做重试。而主线程继续往后走，消费后续的消息。因此，只有在MessageListener确认成功消费一条消息后，meta的消费者才会继续消费另一条消息。由此来保证消息的可靠消费。
+Consumer consumes messages one by one, it go . 
 ## Message Ordering 
 
 
