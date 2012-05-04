@@ -13,7 +13,7 @@ Since the operation system, linux for example, has a layer called page cache,  a
 * Once a specific number (1000 by default) of messages be received, make a force。
 * Once a specific number (10   by default) of secs passed,  make a force。
 
-Thus, even emergency unfortunately happens (e.g. power cut off),  Metamorphosis is able to guaranteed at most 1000 pieces of messages loss in 10 secs. However, you can even get zero message lost through configuration adjustment.
+Thus, even emergency unfortunately happens (e.g. power cut off),  Metamorphosis is able to guaranteed at most 1000 pieces of messages loss in 10 secs. However, you can even get zero message lost whereby configuration adjustment.
 
 ### Reliability Assurance of Consumers
 消息的消费者是一条接着一条地消费消息，只有在成功消费一条消息后才会接着消费下一条。如果在消费某条消息失败（如异常），则会尝试重试消费这条消息（默认最大5次），超过最大次数后仍然无法消费，则将消息存储在消费者的本地磁盘，由后台线程继续做重试。而主线程继续往后走，消费后续的消息。因此，只有在MessageListener确认成功消费一条消息后，meta的消费者才会继续消费另一条消息。由此来保证消息的可靠消费。
@@ -65,9 +65,10 @@ Meta可以保证，在单线程内使用该producer发送的消息按照发送�
 
 消息的顺序发送我们在1.2这个版本提供了OrderedMessageProducer，自定义管理分区信息，并提供故障情况下的本地存储功能。
 
-##消息重复 
-消息的重复包含两个方面，生产者重复发送消息以及消费者重复消费消息。
+##Duplicate Messages
+Message duplicating includes two aspects, where one is sending duplicate messages from producers, the other is of ending duplicate messages from consumers.
 
+It likely to producer that when they have sent a message and being waiting for a response from the server side
 针对生产者来说，有可能发生这种情况，生产者发送消息，等待服务器应答，这个时候发生网络故障，服务器实际已经将消息写入成功，但是由于网络故障没有返回应答。那么生产者会认为发送失败，则再次发送同一条消息，如果发送成功，则服务器实际存储两条相同的消息。这种由故障引起的重复，meta是无法避免的，因为meta不判断消息的data是否一致，因为它并不理解data的语义，而仅仅是作为载荷来传输。
 
 针对消费者来说也有这个问题，消费者成功消费一条消息，但是此时断电，没有及时将前进后的offset存储起来，则下次启动的时候或者其他同个分组的消费者owner到这个分区的时候，会重复消费该条消息。这种情况meta也无法完全避免。
