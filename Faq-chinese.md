@@ -51,6 +51,12 @@ Broker集群配置非常容易，假设你已经按照如何开始和服务器�
 
 参考[HA复制配置](https://github.com/killme2008/Metamorphosis/wiki/HA)
 
+##如何不重启新增或者删除Topic?也就是如何热加载配置文件？
+
+在新增或者删除topic并保存server.ini之后，可以通过下列命令热加载新的配置文件并生效：
+
+     bin/metaServer.sh reload
+
 ##为什么重写kafka，meta相比于kafka有什么异同？
 
 参考[meta介绍](https://github.com/killme2008/Metamorphosis/wiki/%E4%BB%8B%E7%BB%8D)
