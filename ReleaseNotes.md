@@ -5,7 +5,7 @@
 * Adds new api to get partitions for topic in `MessageSessionFactory`:
 
 
-     public List<Partition> getPartitionsForTopic(String topic)
+      public List<Partition> getPartitionsForTopic(String topic)
 
 
 * Copy new topics config from master to asynchronous slave automatically.
