@@ -1,4 +1,7 @@
 Welcome to the Metamorphosis wiki!
+#ReleaseNotes
+* [Release Notes](wiki/ReleaseNotes)
+
 #English
 * [Design](wiki/design)
 * [Roadmap](wiki/roadmap)
