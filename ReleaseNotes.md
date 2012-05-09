@@ -19,8 +19,10 @@
 
 5.Provides bat script to run broker on windows.
 
-6.Adds a new stat item `config`,you can use `stat config` to get broker's config file content.
+6.Adds a new contrib project `meta-python` -- metaq client for python,it only supports sending message now.
 
-7.Other small changes,including statistics improvement etc.
+7.Adds a new stat item `config`,you can use `stat config` to get broker's config file content.
+
+8.Other small changes,including statistics improvement etc.
 
 
