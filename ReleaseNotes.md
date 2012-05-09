@@ -15,7 +15,7 @@
       public StatsResult getStats(InetSocketAddress target) throws InterruptedException;
       public StatsResult getStats(InetSocketAddress target, String item) throws InterruptedException;
 
-4.Merge `tools` and `server-wrapper` projects,provide a powerful script `metaServer.sh` to supports broker administrator.
+4.Merge `tools` and `server-wrapper` projects,provide a powerful script `metaServer.sh` to manage broker.
 
 5.Provides bat script to run broker on windows.
 
