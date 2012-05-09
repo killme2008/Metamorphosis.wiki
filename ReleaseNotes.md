@@ -6,7 +6,9 @@
 
       public List<Partition> getPartitionsForTopic(String topic)
 
-2.Copy new topics config from master to asynchronous slave broker automatically.
+2.Copy new topics config from master to asynchronous slave broker automatically.A new option in `async_slave.properties` to control :
+
+     autoSyncMasterConfig=true
 
 3.Adds new api to get statistics from broker in `MessageSessionFactory`
 
@@ -24,5 +26,4 @@
 7.Adds a new stat item `config`,you can use `stat config` to get broker's config file content.
 
 8.Other small changes,including statistics improvement etc.
-
 
