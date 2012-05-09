@@ -6,7 +6,7 @@
 
       public List<Partition> getPartitionsForTopic(String topic)
 
-2.Copy new topics config from master to asynchronous slave automatically.
+2.Copy new topics config from master to asynchronous slave broker automatically.
 
 3.Adds new api to get statistics from broker in `MessageSessionFactory`
 
