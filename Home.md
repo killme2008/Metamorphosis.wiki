@@ -1,5 +1,5 @@
 Welcome to the Metamorphosis wiki!
-#ReleaseNotes
+#Release Notes 发行日志
 * [Release Notes](wiki/ReleaseNotes)
 
 #English
