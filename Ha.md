@@ -11,7 +11,7 @@ meta提供类似mysql主从复制的异步复制和同步功能，分别对应�
 
 假设你已经根据[如何开始](https://github.com/killme2008/Metamorphosis/wiki/%E5%A6%82%E4%BD%95%E5%BC%80%E5%A7%8B)这份文档配置了一台broker服务器，并且配置了一个topic为`test`，现在你希望test能复制到另一台slave broker上来保证消息数据的高可用。你可以这样做：
 
-1.首先，你需要部署一个新的broker，具体仍然参照[如何开始](https://github.com/killme2008/Metamorphosis/wiki/%E5%A6%82%E4%BD%95%E5%BC%80%E5%A7%8B)这份文档，配置server.ini从master broker拷贝一份，特别注意，一定要保证brokerId的一致，其次是对topic列表根据你的要求做删减，去除不准备参与复制的topic。
+1.首先，你需要部署一个新的broker，具体仍然参照[如何开始](https://github.com/killme2008/Metamorphosis/wiki/%E5%A6%82%E4%BD%95%E5%BC%80%E5%A7%8B)这份文档，配置server.ini从master broker拷贝一份。
 
 2.其次，配置slave文件。编辑conf/async_slave.properties：
     
@@ -25,19 +25,24 @@ meta提供类似mysql主从复制的异步复制和同步功能，分别对应�
     #slave数据同步的最大延时,单位毫秒	
     slaveMaxDelayInMills=500
 
+    #是否自动从master同步server.ini, 1.4.2新增选项
+    #第一次仍然需要自己拷贝server.ini，后续可以通过设置此选项为true来自动同步
+    autoSyncMasterConfig=true
+
 配置参数的含义请自己看注释。可见，一个master可以复制到多个slave。
 
 3.执行下列命令启动slave:
 
-    sh meta-server-start.sh -f ../conf/server.properties -Fmetaslave=../conf/async_slave.properties
+    bin/metaServer.sh start slave
 
 4.第一次复制因为需要跟master完全同步需要耗费一定时间，你可以在数据文件的目录观察复制情况。
 
 5.**请注意，异步复制的slave将参与消费者的消费活动，消息消费者可以从slave中获取消息并消费，消费者会随机从master和slaves中挑选一台作为消费broker。**
 
+6.**请注意，从1.4.2开始，可以通过autoSyncMasterConfig选项配置是否自动同步master的server.ini到异步复制的slave上，当master的server.ini文件变更并通过`bin/metaServer.sh reload`之后，slave将监控到这一变更并自动同步。**
+
 ##异步复制的局限
 
-* 异步复制只能复制在slave的server.ini中配置并且在master中存在的topic，没有配置则无法复制。因此，在master新增topic的情况下，slave是无法自动感知到新的topic，需要修改slave配置并重新热加载或者重启slave来处理。
 * 异步复制有延迟，虽然可以通过设定`slaveMaxDelayInMills`来控制延迟。
 
 ##异步复制的故障处理
@@ -49,7 +54,6 @@ meta提供类似mysql主从复制的异步复制和同步功能，分别对应�
 #同步复制配置
 
 TODO
-
 
 
 
