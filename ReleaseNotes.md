@@ -3,11 +3,9 @@
 ## Metaq 1.4.2 release notes
 
 * Adds new api to get partitions for topic in `MessageSessionFactory`:
-
-
+`
       public List<Partition> getPartitionsForTopic(String topic)
-
-
+`
 * Copy new topics config from master to asynchronous slave automatically.
 * Adds new api to get statistics from broker in `MessageSessionFactory`
 
