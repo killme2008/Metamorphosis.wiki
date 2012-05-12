@@ -39,6 +39,7 @@ Welcome to the Metamorphosis wiki!
 * [设计](wiki/design)
 * [通讯协议](wiki/协议)
 * [消息的存储](wiki/消息的存储)
+* 捐助：本项目完全由开发者利用业余时间义务开发，如果您愿意捐助，请点击[这里](https://me.alipay.com/metaq)。
 
 #关联项目
 
