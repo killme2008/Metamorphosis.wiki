@@ -45,5 +45,5 @@ Welcome to the Metamorphosis wiki!
 
 * [metamorphosis-example](https://github.com/killme2008/metamorphosis-example):示例项目
 * [storm-metamorphosis-spout](https://github.com/killme2008/storm-metamorphosis-spout):使用metamorphosis作为twitter storm的spout源
-* [meta-python](https://github.com/killme2008/Metamorphosis/tree/master/contrib/python):  metamorphosis的python语言客户端。目前只支持发送消息功能。
+* [meta-python](https://github.com/killme2008/Metamorphosis/tree/master/contrib/python/meta-python):  metamorphosis的python语言客户端。目前只支持发送消息功能。
 * [gecko](https://github.com/killme2008/gecko): metamorphosis的网络层框架，一个基于Java NIO的RPC框架。
