@@ -12,6 +12,10 @@ Metamorphosis在消费端采用pull的模型，consumer主动去broker拉取数�
 
 可见，消息实时性在meta里受到很多因素的影响，meta可以让用户自己决定如何在响应性和吞吐量之间做平衡，通过配置来合理设置参数，达到应用方需要的实时性，实际测试，消息消费的延迟可以在几毫秒到几秒之间。
 
+服务器相关参数见[服务器管理配置](https://github.com/killme2008/Metamorphosis/wiki/%E9%85%8D%E7%BD%AE%E7%AE%A1%E7%90%86)
+
+客户端相关参数见[javadoc](http://fnil.net/docs/metaq/com/taobao/metamorphosis/client/consumer/ConsumerConfig.html)
+
 ##Metamorphosis怎么做到环境隔离？ 
 
 不同环境使用不同的zookeeper即可实现隔离，或者使用同一个zookeeper集群，但是设置不同的zkRoot(zk根路径名)也可以实现隔离。
