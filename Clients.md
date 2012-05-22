@@ -8,10 +8,10 @@ Meta自带了Java客户端，maven引用：
     <dependency>
         <groupId>com.taobao.metamorphosis</groupId>
         <artifactId>metamorphosis-client</artifactId>
-        <version>1.4.0.2</version>
+        <version>1.4.2</version>
     </dependency>
     
 
 ##Python
 
-* [meta-python](https://github.com/killme2008/meta-python): 暂时只支持发送消息功能
+* [meta-python](https://github.com/killme2008/Metamorphosis/tree/master/contrib/python/meta-python): 暂时只支持发送消息功能
