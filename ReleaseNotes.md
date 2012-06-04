@@ -5,7 +5,7 @@
 
 2.Improved python client for metaq
 
-3.Added two new options in server.ini: `acceptPublish` and `acceptSubscribe` to control whether the broker or topic can accept messages from producer or accept subscription from consumer.
+3.Added two new options in server.ini: `acceptPublish` and `acceptSubscribe` to control whether the broker or topic can accept messages from producer or accept subscription from consumer.**Note:these options only influence the new clients(1.4.3) behavior,old clients will not be influenced**
 
 4.Make stopping broker more friendly by JMX instead of `kill`.
 
