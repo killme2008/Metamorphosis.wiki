@@ -12,6 +12,7 @@ Welcome to the Metamorphosis wiki!
 * [消息的可靠性、顺序和重复](wiki/消息的可靠性、顺序和重复)
 * [如何开始](wiki/%E5%A6%82%E4%BD%95%E5%BC%80%E5%A7%8B)
 * [简单例子](wiki/简单例子)
+* [使用Log4j扩展发送消息](wiki/使用Log4j扩展发送消息)
 * [Java客户端API文档](http://fnil.net/docs/metaq/index.html)
 * [多语言客户端](wiki/clients)
 * [服务端配置管理](wiki/配置管理)
