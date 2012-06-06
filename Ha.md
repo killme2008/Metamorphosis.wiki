@@ -47,7 +47,7 @@ meta提供类似mysql主从复制的异步复制和同步功能，分别对应�
 
 ##异步复制的故障处理
 
-* Master永久故障： 将slave作为master启动，只要去除驱动参数中的`-Fmetaslave=../conf/async_slave.properties`即可。
+* Master永久故障： 将slave作为master启动，去除启动参数中的slave即可，也就是`metaServer.sh restart`
 * Slave永久故障：  启动新的broker并配置作为master新的slave启动。
 
 
