@@ -3,7 +3,9 @@
 ##Metaq 1.4.4更新日志
 1.配置变更：
 **添加新选项stat，可设置全局是否开启实时统计，默认为false
+
 **添加新选项updateConsumerOffsets，当消费者的offset不在Broker的数据范围内，是否强制更新消费者的offset为当前最大offset。默认为false
+
 **添加新选项loadMessageStoresInParallel，是否在启动的时候并行加载数据，提高启动速度。
 
 2.协议变更：
