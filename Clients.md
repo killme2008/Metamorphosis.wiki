@@ -8,7 +8,7 @@ Meta自带了Java客户端，maven引用：
     <dependency>
         <groupId>com.taobao.metamorphosis</groupId>
         <artifactId>metamorphosis-client</artifactId>
-        <version>1.4.3</version>
+        <version>${version}</version>
     </dependency>
     
 
