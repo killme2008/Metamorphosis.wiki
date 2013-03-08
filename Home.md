@@ -13,7 +13,7 @@ Welcome to the Metamorphosis wiki!
 * [如何开始](wiki/%E5%A6%82%E4%BD%95%E5%BC%80%E5%A7%8B)
 * [简单例子](wiki/简单例子)
 * [使用Log4j扩展发送消息](wiki/使用Log4j扩展发送消息)
-* [Java客户端API文档](http://fnil.net/docs/metaq/index.html)
+* [Java客户端API文档(JavaDoc)](http://fnil.net/docs/metaq/index.html)
 * [多语言客户端](wiki/clients)
 * [服务端配置管理](wiki/配置管理)
 * [集群和负载均衡](wiki/集群和负载均衡)
