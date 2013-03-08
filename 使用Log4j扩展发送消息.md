@@ -7,7 +7,7 @@ Metaq还支持log4j发送消息，通过log4j写入的任何日志信息都将�
      <dependency>
          <groupId>com.taobao.metamorphosis</groupId>
          <artifactId>metamorphosis-client-extension</artifactId>
-         <version>1.4.3</version>
+         <version>1.4.4</version>
      </dependency>
 
 #配置log4j.properties
