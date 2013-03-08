@@ -13,7 +13,7 @@
 3.易用和稳定性改进：
 * 新增local模式启动服务器，它将启动一个内置的zookeeper服务器并启动metaq服务器，方便用户测试开发。生产环境仍然建议用单独的zookeeper集群。
 
-    ./metaServer.sh start local
+     ./metaServer.sh start local
 
 * 添加服务端启动时的配置参数校验，帮助检查配置错误。
 * metaServer.sh新增slave-status命令，用于查看异步复制状态。
