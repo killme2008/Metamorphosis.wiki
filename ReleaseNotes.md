@@ -1,4 +1,30 @@
 #Metaq release notes
+
+##Metaq 1.4.4更新日志
+1.配置变更：
+**添加新选项stat，可设置全局是否开启实时统计，默认为false
+**添加新选项updateConsumerOffsets，当消费者的offset不在Broker的数据范围内，是否强制更新消费者的offset为当前最大offset。默认为false
+**添加新选项loadMessageStoresInParallel，是否在启动的时候并行加载数据，提高启动速度。
+
+2.协议变更：
+**put协议添加checksum，服务端将根据checksum校验producer发送的消息数据是否完整。
+**sync协议新增checksum，类似put
+**stats协议新增reset和help命令，分别用于重设实时统计数据和打印帮助信息。
+
+3.易用性改进：
+**新增local模式启动服务器，它将启动一个内置的zookeeper服务器并启动metaq服务器，方便用户测试开发。生产环境仍然建议用单独的zookeeper集群。
+
+    ./metaServer.sh start local
+
+**添加服务端启动时的配置参数校验，帮助检查配置错误。
+**metaServer.sh新增slave-status命令，用于查看异步复制状态。
+
+4.性能改进：
+**改进group commit实现
+
+5.新功能
+
+
 ##Metaq 1.4.3 release notes
 
 1.Impl a ruby client for metaq
