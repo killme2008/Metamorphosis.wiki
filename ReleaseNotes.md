@@ -32,6 +32,11 @@
 * `Message`对象新增`readOnly`属性，可设置消息是否只读。在`PartitionSelector`的getPartition方法中，消息将强制为只读。
 * `MessageListener`接口的`recieveMessages`方法可抛出`InterruptedException`的受控异常，响应中断。当中断发生时正在消费的消息将被回滚。
 
+6.其他：
+* 升级gecko到1.1.2版本，修复可能存在的并发错误。
+
+7.升级指南：  1.4.4的Java客户端只能连接1.4.4版本或者更新版本的服务器。1.4.4之前的客户端可连接1.4.4或者更新版本的服务器，也就是服务端保持向前兼容。升级应先从服务端开始，当服务端完全升级完毕后才开始升级客户端。1.4.4版本的客户端可以和之前版本的客户端同时运行。
+
 ##Metaq 1.4.3 release notes
 
 1.Impl a ruby client for metaq
