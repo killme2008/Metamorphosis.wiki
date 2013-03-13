@@ -1,4 +1,8 @@
 #Metaq release notes
+
+##MetaQ 1.4.4-hotfix更新
+1.服务端修复local模式启动无法创建临时目录的bug。
+
 ##MetaQ 1.4.4更新日志
 1.配置变更：
 * 添加新选项stat，可设置全局是否开启实时统计，默认为false
