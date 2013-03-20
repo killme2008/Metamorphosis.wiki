@@ -25,6 +25,8 @@ Welcome to the Metamorphosis wiki!
 * [谁在使用meta？](wiki/who-is-using-meta)
 * [性能测试](wiki/performance)
 
+##QQ群
+群号：294861729
 #Mailist(邮件列表)
 如果你想得到使用上的帮助，请加入用户邮件列表：
 
