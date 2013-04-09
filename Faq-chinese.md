@@ -34,7 +34,11 @@ Metamorphosis在消费端采用pull的模型，consumer主动去broker拉取数�
 
 * 定义一个topic为`*`
 * 保证`*`的`numPartitions`跟[system]模块配置的一致，生产者发送的任意topic都将默认使用[system]配置的分区数，而发送端在发送前选择分区依赖的是`*`的分区数，因此需要保证两者相等。
-* 消息生产者设置默认topic为`*`，设置的方法是`MessageProducer`的`setDefaultTopic`方法,但是Message的topic即可为任意topic。
+* 消息生产者设置默认topic为`*`，设置的方法是`MessageProducer`的`setDefaultTopic`方法,但是Message的topic即可为任意topic:
+
+    producer.setDefaultTopic("*");
+
+**切记：不要publish任何要发送消息的topic，否则将进入正常发送流程，导致找不到分区可用。**
 
 ##如何配置服务器集群？
 
