@@ -8,5 +8,6 @@
 * Improve XA transaction implementation.
 * Provide spring framework supports API.
 * TopicBrowser to iterate messages.
+* Improve replication.
 * etc.
 
