@@ -28,6 +28,8 @@ Welcome to the Metamorphosis wiki!
 #客户端指南
 * [Java客户端详细指南](Java-Client-Guide)
 
+#常见使用模式
+* [MetaQ模式](MetaQ_Patterns)
 ##QQ群
 群号：294861729
 #Mailist(邮件列表)
