@@ -18,7 +18,7 @@ MetaQ的消息在Java客户端里是`com.taobao.metamorphosis.Message`类，它�
 #创建消息
 
 创建不带属性的消息：
-```#!java
+```java
 final String topic = "meta-test";
 final byte [] data = "hello world".getBytes();
 final Message msg = new Message(topic, data);
