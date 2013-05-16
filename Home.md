@@ -26,10 +26,10 @@ Welcome to the Metamorphosis wiki!
 * [性能测试](wiki/performance)
 
 #客户端指南
-* [Java客户端详细指南](Java-Client-Guide)
+* [Java客户端详细指南](wiki/Java-Client-Guide)
 
 #常见使用模式
-* [MetaQ模式](MetaQ_Patterns)
+* [MetaQ模式](wiki/MetaQ_Patterns)
 ##QQ群
 群号：294861729
 #Mailist(邮件列表)
