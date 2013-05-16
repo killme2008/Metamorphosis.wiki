@@ -6,12 +6,12 @@ MetaQ的消息在Java客户端里是`com.taobao.metamorphosis.Message`类，它�
 
 * id 一个64位的消息ID，它在同一个MetaQ集群内唯一并且单调递增。也就是说在同一个线程内发送的消息，他们的消息id是顺序递增的。这个id不可设置，它是在服务端帮你自动生成，你只能读取这个id，通过`getId`方法。通常，我们可以利用这个唯一的id来做消息去重。
 * topic 也就是消息的主题，如果以我们收看电视为例，就是所谓频道，比如CCAV。
-* partition，消息所在的分区，同一个topic还根据配置分为不同的分区，你可以将topic理解为一个上层目录，而分区就是这个目录里的子目录（实际实现也是类似）。发送的消息将存储到这个topic下的某个分区，你查询消息的存储分区，通过`getPartition`方法。返回的分区对象是`com.taobao.metamorphosis.cluster.Partition`类，它包含了消息所在的broker id以及具体的分区号码
+* partition，消息所在的分区，同一个topic还根据配置分为不同的分区，你可以将topic理解为一个上层目录，而分区就是这个目录里的子目录（实际实现也是类似）。发送的消息将存储到这个topic下的某个分区，要查询消息的存储分区，就要通过`getPartition`方法，返回的分区对象属于`com.taobao.metamorphosis.cluster.Partition`类，它包含了消息所在的broker id以及具体的分区号码.
 
 * data 消息的载体，也就是消息的具体内容，同样以收看电视为例，就是频道的节目内容，以邮递为例，就是邮递的东西。
-* attribute 消息的附加属性，一个字符串，可有可无。例如电视可能是高清频道，也可能是3D频道，3D或者高清就是个频道的属性，但是不是必须的。你可以通过`hasAttribute`方法来检测消息是否有属性。
-* readOnly 消息是否为只读，可将消息设置为只读状态（通过`setReadOnly(true)`)，只允许读，不可以更改。但是只读属性只是临时的，你在发送的时候将消息设置为只读，消费者接收到的消息仍然是一个可变的消息，也就是说这个状态不会被持久化（persistence).
-* rollback 消息是否回滚。这只对消费者有意义，消费者可以主动回滚一个消息，通过`setRollbackOnly(true)`。那么这个消息将会被重新消费。这个状态也是临时的，下次消费这条消息的时候，它仍然为false。比喻来说，这类似电视频道的重放功能，你想将当前播放的节目回滚保存，因为现在你不想看，待会你想重新这个节目开始看起。
+* attribute 消息的附加属性，一个字符串，可有可无。例如电视可能是高清频道，也可能是3D频道，3D或者高清就是个频道的属性，但不是必须的。你可以通过`hasAttribute`方法来检测消息是否有属性。
+* readOnly 消息是否为只读，可将消息设置为只读状态（通过`setReadOnly(true)`)，只允许读，不可以更改。但是只读属性只是临时的，你在发送的时候将消息设置为只读，消费者接收到的消息仍然是一个可变的消息，也就是说这个状态不会被服务端持久化（persistence).
+* rollback 消息是否回滚。这只对消费者有意义，消费者可以主动回滚一个消息，通过`setRollbackOnly(true)`。那么这个消息将会被重新消费。这个状态也是临时的，下次消费这条消息的时候，它仍然为false。比喻来说，这类似电视频道的重放功能，你想将当前播放的节目回滚保存，因为现在你不想看，待会你想重新从这个节目开始看起。
 
 这些属性一般都有相应的`getter/setter`方法用于获取和设置。
 
@@ -34,13 +34,17 @@ final String topic = "meta-test";
 final byte [] data = "hello world".getBytes();
 final String attribute = "attribute";
 final Message msg = new Message(topic, data, attribute);
+System.out.println(msg.hasAttribute()); //true
 ```
 消息属性只是一个简单的字符串，通常你可以利用消息属性来传递一些额外信息给生产者或者消费者，用来做分区选择或者消息过滤。
 
 # 只读消息
 ```java
 msg.setReadOnly(true);
+System.out.println(msg.isReadOnly()); //true
 msg.setTopic(newTopic);  //throw IllegalStateException.
+msg.setReadOnly(false);
+msg.setTopic(newTopic); //set new topic successfully.
 ```
 将消息设置为只读后，再尝试修改消息的topic或者data，都会抛出`IllegalStateException`异常。一般你会将消息设置为只读来防止消息的意外修改。
 
@@ -58,4 +62,3 @@ int partition = part.getPartition();
 # 消息回滚
 
 消息的回滚将在消息的消费者一节介绍。
-
