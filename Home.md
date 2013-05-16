@@ -30,7 +30,7 @@ Welcome to the Metamorphosis wiki!
 
 #常见使用模式
 * [MetaQ模式](wiki/MetaQ_Patterns)
-##QQ群
+#QQ群
 群号：294861729
 #Mailist(邮件列表)
 如果你想得到使用上的帮助，请加入用户邮件列表：
