@@ -3,8 +3,7 @@
 # 属性
 这个类最重要的几个属性如下：
 * zkConfig，zookeeper配置。到这里你应该清楚MetaQ是通过zookeeper来做服务的路由和查找。服务端将自己注册到zookeeper，而客户端连接到zookeeper，查找到服务端的信息，然后再跟服务端打交道（生产或者消费）。比喻来说，zookeeper类似电话本，你将信息写到电话本，下次无论什么时候都可以根据姓名找到你想找的电话号码。zkConfig是`com.taobao.metamorphosis.utils.ZkUtils.ZKConfig`类，它包括6个属性：
-
-** zkRoot， MetaQ服务端集群的根path，必须跟服务端配置保持一致，这就类似电话本里的姓名，姓名不对，你就找不到正确的电话号码。zkRoot不对，你也找不到正确的MetaQ服务端集群。
+* * zkRoot， MetaQ服务端集群的根path，必须跟服务端配置保持一致，这就类似电话本里的姓名，姓名不对，你就找不到正确的电话号码。zkRoot不对，你也找不到正确的MetaQ服务端集群。
 ** zkConnect， zookeeper集群地址列表，形如`host:port,host:port`的字符串。
 ** zkSessionTimeoutMs, zookeeper客户端连接的最大超时时间，默认为30秒，单位毫秒，具体请看zookeeper关于session timeout的[文档](http://wiki.apache.org/hadoop/ZooKeeper/FAQ)。
 ** zkConnectionTimeoutMs, 连接zk集群的最大超时时间，默认也是30秒，单位毫秒。
