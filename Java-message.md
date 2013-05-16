@@ -13,6 +13,8 @@ MetaQ的消息在Java客户端里是`com.taobao.metamorphosis.Message`类，它�
 * readOnly 消息是否为只读，可将消息设置为只读状态（通过`setReadOnly(true)`)，只允许读，不可以更改。但是只读属性只是临时的，你在发送的时候将消息设置为只读，消费者接收到的消息仍然是一个可变的消息，也就是说这个状态不会被持久化（persistence).
 * rollback 消息是否回滚。这只对消费者有意义，消费者可以主动回滚一个消息，通过`setRollbackOnly(true)`。那么这个消息将会被重新消费。这个状态也是临时的，下次消费这条消息的时候，它仍然为false。比喻来说，这类似电视频道的重放功能，你想将当前播放的节目回滚保存，因为现在你不想看，待会你想重新这个节目开始看起。
 
+这些属性一般都有相应的`getter/setter`方法用于获取和设置。
+
 我们通过一些例子来熟悉这些属性。
 
 #创建消息
@@ -23,3 +25,37 @@ final String topic = "meta-test";
 final byte [] data = "hello world".getBytes();
 final Message msg = new Message(topic, data);
 ```
+data是作为消息载体就是一个byte数组，你可以将你的消息内容使用任何序列化方式序列化为byte数组，比如最常见的Java序列化。
+topic就是一个字符串，你想发送的topic必须在Broker端配置后才可以发送。如何发送任意Topic请看FAQ一节。
+
+创建带属性的消息
+```java
+final String topic = "meta-test";
+final byte [] data = "hello world".getBytes();
+final String attribute = "attribute";
+final Message msg = new Message(topic, data, attribute);
+```
+消息属性只是一个简单的字符串，通常你可以利用消息属性来传递一些额外信息给生产者或者消费者，用来做分区选择或者消息过滤。
+
+# 只读消息
+```java
+msg.setReadOnly(true);
+msg.setTopic(newTopic);  //throw IllegalStateException.
+```
+将消息设置为只读后，再尝试修改消息的topic或者data，都会抛出`IllegalStateException`异常。一般你会将消息设置为只读来防止消息的意外修改。
+
+# 发送后获取id和分区
+
+```java
+SendResult rt = producer.send(msg);
+long id = msg.getId();
+Partition part = msg.getPartition();
+int brokerId = part.getBrokerId();
+int partition = part.getPartition();
+```
+发送后，`MessageProducer`会自动地将服务端返回的id和分区信息填入message。
+
+# 消息回滚
+
+消息的回滚将在消息的消费者一节介绍。
+
