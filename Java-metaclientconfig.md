@@ -7,6 +7,8 @@
 * recoverMessageIntervalInMills， 客户端后台恢复线程的恢复间隔，默认5分钟，单位毫秒。
 * 其他一些属性你基本不会用到。但是某些情况下，你可能想直接连接某个服务器，那么可以设置`serverUrl`这个属性，比如设置为`meta://10.100.100.25:8120`，这种情况下创建的客户端将只连接这台服务器。通常用于调试，测试或者监控。
 
+这些属性都有相应的`getter/setter`方法来设置。
+
 # zkConfig配置：
 zkConfig是`com.taobao.metamorphosis.utils.ZkUtils.ZKConfig`类，它包括6个属性：
 * zkRoot， MetaQ服务端集群的根path，必须跟服务端配置保持一致，这就类似电话本里的姓名，姓名不对，你就找不到正确的电话号码。zkRoot不对，你也找不到正确的MetaQ服务端集群。
