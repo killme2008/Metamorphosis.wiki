@@ -25,6 +25,9 @@ Welcome to the Metamorphosis wiki!
 * [谁在使用MetaQ？](wiki/who-is-using-metaq)
 * [性能测试](wiki/performance)
 
+#客户端指南
+* [Java客户端详细指南](Java-Client-Guide)
+
 ##QQ群
 群号：294861729
 #Mailist(邮件列表)
