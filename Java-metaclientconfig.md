@@ -9,7 +9,7 @@
 
 这些属性都有相应的`getter/setter`方法来设置。
 
-# zkConfig配置：
+# zkConfig配置
 zkConfig是`com.taobao.metamorphosis.utils.ZkUtils.ZKConfig`类，它包括6个属性：
 * zkRoot， MetaQ服务端集群的根path，必须跟服务端配置保持一致，这就类似电话本里的姓名，姓名不对，你就找不到正确的电话号码。zkRoot不对，你也找不到正确的MetaQ服务端集群。
 * zkConnect， zookeeper集群地址列表，形如`host:port,host:port`的字符串。
@@ -17,7 +17,14 @@ zkConfig是`com.taobao.metamorphosis.utils.ZkUtils.ZKConfig`类，它包括6个�
 * zkConnectionTimeoutMs, 连接zk集群的最大超时时间，默认也是30秒，单位毫秒。
 * zkSyncTimeMs， zookeeper集群内的数据同步最大延迟，这个需要你去测量和估计，默认是5秒，单位毫秒。消费者在负载均衡失败后，会至少等待这么长时间再尝试。
 
+# 典型配置代码
 
-
+```java
+        final MetaClientConfig metaClientConfig = new MetaClientConfig();
+        final ZKConfig zkConfig = new ZKConfig();
+        zkConfig.zkConnect = "127.0.0.1:2181";
+        zkConfig.zkRoot = "/meta";
+        metaClientConfig.setZkConfig(zkConfig);
+```
 
 
