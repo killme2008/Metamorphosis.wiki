@@ -6,3 +6,4 @@ If you want to be in this list,please contact me or edit the wiki by yourself.
 * [Alibaba B2B](http://www.alibaba.com/): the global leader in e-commerce for small businesses and the flagship company of Alibaba Group.
 * [Delicious.com](http://delicious.com)
 * [360buy.com](http://www.360buy.com) 京东商城
+* [32ka.com](http://www.32ka.com) 32一卡通
