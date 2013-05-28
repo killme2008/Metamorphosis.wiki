@@ -47,5 +47,43 @@ MQ系统的三个角色：生产者，消费者和队列。生产者作为消息
 我们发布了`meta-test`的主题，然后希望zookeeper告诉我们哪里有提供`meta-test`主题的队列服务的服务器，但是zookeeper可能找不到提供这个主题服务的服务器，那么在发送消息的时候就会看到这样的异常：
 `There is no aviable partition for topic meta-test,maybe you don't publish it at first?`，这种情况你必须检查你的服务器是否配置了`meta-test`这个topic，并且客户端和服务器的zookeeper配置也保持一致。
 
+#发送消息
+
+在[消息](Java-message)一节，我们已经介绍了怎么创建消息，现在我们要做的就是调用`send`方法将创建的消息发送出去：
+```java
+         // send message
+         try{
+            final SendResult sendResult = producer.sendMessage(new Message(topic, "hello,MetaQ!".getBytes()));
+            // check result
+            if (!sendResult.isSuccess()) {
+                System.err.println("Send message failed,error message:" + sendResult.getErrorMessage());
+            }
+            else {
+                System.out.println("Send message successfully,sent to " + sendResult.getPartition());
+            }
+         }catch(MetaClientException e){
+             e.printStackTrace(); //TODO log
+         }catch(InterruptedException e){
+             Thread.currentThread().interrupt();
+         }
+```
+
+发送的结果保存在返回的`SendResult`实例。同时。你可能需要处理一些异常，如中断异常和客户端异常。通过`SendResult.isSuccess()`返回的布尔值可以判断发送成功还是失败。
+
+如果发送失败，通过`SendResult.getErrorMessage()`方法可以获取发送失败的具体错误信息，方便调试。如果发送成功，则可以通过`getPartition()`和`getOffset()`方法获取消息被发送到哪个分区，以及消息在该分区数据文件中的绝对偏移量。
+
+`send(message)`是一个同步调用，默认使用3秒的超时时间，如果超时还没有返回则会抛出`MetaOpeartionTimeoutException`异常，这个异常是`MetaClientException`异常的子类。如果要捕捉超时异常，可以单独catch这个异常信息。
+
+`send`同时有一个同步的重载的方法用于设定发送超时时间，比如5秒发送超时：
+
+```java
+     producer.send(message, 5000, TimeUnit.MILLISECONDS);
+```
+
+#异步发送
+
+同步发送会阻塞当前线程，直到服务端返回发送结果或者超时才能解除阻塞。现在应用都讲究异步化，因此
+
+
 
 
