@@ -82,7 +82,98 @@ MQ系统的三个角色：生产者，消费者和队列。生产者作为消息
 
 #异步发送
 
-同步发送会阻塞当前线程，直到服务端返回发送结果或者超时才能解除阻塞。现在应用都讲究异步化，因此
+同步发送会阻塞当前线程，直到服务端返回发送结果或者超时才能解除阻塞。现在应用都讲究异步化，因此`MessageProducer`还提供了异步发送的方法，采用经典的回调方式：
+
+```java
+               producer.sendMessage(new Message(topic, "hello,MetaQ".getBytes()), new SendMessageCallback() {
+
+                    @Override
+                    public void onMessageSent(final SendResult result) {
+                        if (result.isSuccess()) {
+                            System.out.println("Send message successfully,sent to " + result.getPartition());
+
+                        }
+                        else {
+                            System.err.println("Send message failed,error message:" + result.getErrorMessage());
+                        }
+                    }
+
+
+                    @Override
+                    public void onException(final Throwable e) {
+                        e.printStackTrace();
+                    }
+                });
+```
+
+`send(msg, callback)`除了接收消息外，还接收一个实现了接口`SendMessageCallback`的回调对象。这个接口有两个必须实现的方法：
+
+ * onMessageSent(sendResult)，当消息发送后，返回发送的结果，检查`sendResult`来判断成功还是失败。
+ * onException(throwable)，当客户端异常发生的时候，此时消息已经发送失败，你可以处理这个异常或者简单地打印日志记录。
+
+异步的`send`方法就没有返回结果了，发送结果通过`onMessageSent`返回给回调对象。同样，异步的`send`方法也有指定超时的重载版本`send(message, callback, timeout, timeUnit)`
+
+
+#异步发送的流控
+
+异步发送消息，在发送结果从服务端返回之前，你传入的callback对象会一直在内存里，由于异步的`send`方法会阻塞，因此理论上你可以注册无穷多个callback到生产者那里等待通知。但是由于内存是有限的，很可能过多的callback对象会导致内存爆满并频繁发生Full GC，导致服务彻底不可用。因此异步发送应该做一定的流量控制限制，比如这里提供一个简单的例子，使用信号量做流控：
+
+```java
+     //最多同时存在1万个回调消息
+     Semaphore permits= new Semaphore(10000);
+     
+     ......
+        while (true) {
+            // 每次发送前都请求许可
+            if (permits.tryAcquire()) {
+                // 获取许可成功，发送消息
+                try {
+                    producer.send(message, new SendMessageCallback() {
+
+                        @Override
+                        public void onMessageSent(SendResult result) {
+                            try {
+                                // 处理发送结果result
+                            }
+                            finally {
+                                // 切记释放许可
+                                permits.release();
+                            }
+
+                        }
+
+                        @Override
+                        public void onException(Throwable e) {
+                            e.printStackTrace();
+                            // 切记释放许可
+                            permits.release();
+                        }
+                    });
+                }
+                catch (Exception e) {
+                    e.printStackTrace();
+                }
+                //已发送，跳出循环。
+                break;
+            }
+            else {
+                // 让出执行权，等待再次获取许可
+                Thread.yield();
+            }
+        }
+```
+
+我们设置信号量的最大许可为1万，然后每次发送消息前都尝试申请许可，申请成功才可以发送消息，然后在callback里释放许可（无论是发送成功失败还是产生异常都需要释放许可）；如果申请失败，则调用`yield`让出执行权，等待while循环的下次重试。
+
+这里只是一个简单的流控示范，你也可以用有限的阻塞队列等方式来实现流控。
+
+#发送事务消息
+
+#发送默认topic消息
+
+#定制PartitionSelector
+
+#关闭
 
 
 
