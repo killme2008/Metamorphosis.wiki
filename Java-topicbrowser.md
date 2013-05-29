@@ -28,7 +28,7 @@ createTopicBrowser(String topic, int maxSize, long timeout, TimeUnit timeUnit);
 
 ，可以设置请求的buffer大小，超时等。
 
-`TopicBrowser`可以多次复用，每次`iterator`方法返回的都是一个全新的迭代器，它按照broker id,partition号的顺序遍历消息。
+`TopicBrowser`可以多次复用，每次`iterator`方法返回的都是一个全新的迭代器，它按照broker id,partition号的顺序遍历消息。注意，返回的迭代器不支持删除，无法删除消息。
 
 `TopicBrowser.getPartitions()`方法可以用来获取该topic下的所有分区信息。
 
