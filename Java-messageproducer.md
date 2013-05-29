@@ -222,7 +222,7 @@ producer.setTransactionRequestTimeout(10000,TimeUnit.MILLISECONDS);
 
 在这里我们举一个简单的例子，假设有一张订单表是这样：
 ```sql
-CREATE TABLE `test`.`<table_name>` (
+CREATE TABLE `test`.`orders` (
 	`id` int(11) NOT NULL AUTO_INCREMENT,
 	`uid` int(11) NOT NULL,
 	`address` varchar(255) NOT NULL,
@@ -231,11 +231,11 @@ CREATE TABLE `test`.`<table_name>` (
 ```
 要求`uid`和`address`字段都不允许为null。
 
-现在我们就要模拟一个下订单的操作，同时插入一条是记录到这张表，并且发送一条消息给MetaQ处理。
+现在我们就要模拟一个下订单的操作，同时插入一条记录到订单表，并且发送一条消息给MetaQ处理。
 
 首先，创建`XAMessageSessionFactory`实例，跟创建`MessageSessionFactory`类似：
 ```java
-final XAMessageSessionFactory xasf = getXAMessageSessionFactory();
+final XAMessageSessionFactory xasf = new XAMetaMessageSessionFactory(metaClientConfig);
 ```
 接下来创建`XAMessageProducer`并发布topic:
 
@@ -246,14 +246,14 @@ final XAMessageSessionFactory xasf = getXAMessageSessionFactory();
  xaMessageProducer.publish(topic);
 ```
 
-`XAMessageProducer`就是一个参与分布式事务的事务源，接下来要创建一个`XADataSource`来代表数据库事务源，注意必须使用Mysql的XA数据源：
+`XAMessageProducer`就是一个参与分布式事务的事务源，接下来要创建一个`XADataSource`来代表数据库事务源，注意必须使用数据库的XA数据源：
 
 ```java
         final MysqlXADataSource mysqlXADataSource = new MysqlXADataSource();
         mysqlXADataSource
         .setUrl("jdbc:mysql://localhost:3306/test?characterEncoding=utf8&connectTimeout=1000&autoReconnect=true");
-        mysqlXADataSource.setUser("notify");
-        mysqlXADataSource.setPassword("notify");
+        mysqlXADataSource.setUser("root");
+        mysqlXADataSource.setPassword("");
         mysqlXADataSource.setPreparedStatementCacheSize(20);
 ```
 
@@ -290,6 +290,17 @@ final XAMessageSessionFactory xasf = getXAMessageSessionFactory();
 
 你可以尝试将`address`设置为null来故意违反数据库约束来观察事务的回滚情况。
 
+`XAMessageProducer`跟`MessageProducer`类似，同样可设置事务超时和事务请求超时，恕不赘述。
+
+##分布式事务的迁移
+
+`XAMessageProducer`有一个全局唯一的标识符，可以通过`getUniqueQualifier()`获取，这个标识符必须全局唯一，它将被保存在MetaQ和TransactionManager的事务日志里，用于追踪和标识。
+
+当运行这个分布式事务的某台机器要做迁移，必须同时迁移TransactionManager的事务日志（为了recover事务），为了保证在不同机器之间做到平滑迁移，`XAMessageProducer`的标识符最好明确设置成一个不变的有意义的全局标识符，默认的标识符跟机器hostname绑定，你可以通过`setUniqueQualifier`方法明确修改这个标识符。
+
+##挂起的分布式事务的处理
+
+TODO
 
 
 #发送默认topic消息
@@ -297,5 +308,4 @@ final XAMessageSessionFactory xasf = getXAMessageSessionFactory();
 #定制PartitionSelector
 
 #关闭
-
 
