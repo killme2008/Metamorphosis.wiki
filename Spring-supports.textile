@@ -1,4 +1,4 @@
-【<bean id="zkConfig" class="com.taobao.metamorphosis.utils.ZkUtils.ZKConfig">
+<pre><code><bean id="zkConfig" class="com.taobao.metamorphosis.utils.ZkUtils.ZKConfig">
 		<constructor-arg name="zkRoot" value="/meta" />
 		<constructor-arg name="zkConnect" value="127.0.0.1:2181" />
 		<constructor-arg name="zkSessionTimeoutMs" value="30000" />
@@ -13,4 +13,4 @@
 	<bean id="producer" class="cn.qizai.metaq.Producer">
 		<constructor-arg name="metaClientConfig" ref="metaClientConfig" />
 		<constructor-arg name="topic" value="meta-test" />
-	</bean>】
+	</bean></code></pre>
