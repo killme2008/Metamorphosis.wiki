@@ -21,7 +21,12 @@
         }
 ```
 
-通过`createTopicBrowser`即可创建一个topic browser，这个方法同时有一个重载版本`createTopicBrowser(String topic, int maxSize, long timeout, TimeUnit timeUnit);`，可以设置请求的buffer大小，超时等。
+通过`createTopicBrowser`即可创建一个topic browser，这个方法同时有一个重载版本
+```java
+createTopicBrowser(String topic, int maxSize, long timeout, TimeUnit timeUnit);
+````
+
+，可以设置请求的buffer大小，超时等。
 
 `TopicBrowser`可以多次复用，每次`iterator`方法返回的都是一个全新的迭代器，它按照broker id,partition号的顺序遍历消息。
 
