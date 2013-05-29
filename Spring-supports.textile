@@ -35,17 +35,9 @@ public class Producer {
 			logger.warn("Create Producer ERROR ... ", e);
 		}
 	}
-
-	/**
-	 * @return the {@link #producer}
-	 */
 	public MessageProducer getProducer() {
 		return producer;
 	}
-
-	/**
-	 * @return the {@link #topic}
-	 */
 	public String getTopic() {
 		return topic;
 	}
