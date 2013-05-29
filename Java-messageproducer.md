@@ -305,7 +305,33 @@ TODO
 
 #发送默认topic消息
 
+MetaQ的topic必须首先在服务端配置，生产者才可以发送这个Topic的消息。但是常常会有这样的需求，希望能发送任何类型topic的消息，而不是每次都要在MetaQ服务端配置topic。这可以通过设置`MessageProducer`的默认topic来实现。假设你发送topic1的消息，当生产者在zookeeper上找不到提供topic1的服务器，那就会选择提供默认topic的服务器来发送这条消息。
+
+首先在服务端配置一个默认topic，如：
+```ini
+[topic=app-*]
+````
+注意，必须保证`app-*`这个topic的`numPartitions`和系统`[system]`的配置保持一致。因为任意topic的消息因为没有明确在服务端配置，都会使用系统的默认配置，但是发送的时候却是使用`app-*`的配置，因此两者必须保持一致。
+
+接下来设置`MessageProducer`的默认topic:
+
+```java
+producer.setDefaultTopic("app-*");
+```
+
+接下来你就可以发布任意以`app-`开头的topic的消息，例如：
+
+```java
+producer.send(new Message("app-topic1","hello world".getBytes()));
+producer.send(new Message("app-topic2","hello world".getBytes()));
+producer.send(new Message("app-topic3","hello world".getBytes()));
+```
+哪怕这些topic没有被`publish`过。这些topic都将在服务端动态创建，无需明确配置。
+
+我们这里以`app-*`作为默认topic，如果你不想有任何前缀设置，那也可以使用`*`作为默认topic，这样就可以发送任意类型topic的消息。
+
 #定制PartitionSelector
 
-#关闭
 
+
+#关闭
