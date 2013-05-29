@@ -169,12 +169,58 @@ MQ系统的三个角色：生产者，消费者和队列。生产者作为消息
 
 #发送事务消息
 
+MetaQ支持发送事务消息，包括本地事务和支持XA协议（二阶段提交协议）的分布式事务。
+
+#发送本地事务消息
+
+所谓本地事务消息，通俗来说就是批量发送一批消息，要么同时发送成功，要么同时发送失败，保证事务的ACID的特性。`MessageProducer`类有`beginTransaction()`，`commit()`和`rollback()`方法用来控制一个本地事务，一个具体的例子：
+
+```java
+                // 开始事务
+                producer.beginTransaction();
+                try{
+                    SendResult result1 = producer.send(msg1);
+                    SendResult result2 = producer.send(msg2);
+                     
+                    if(result.isSuccess() && result2.isSuccess()){
+                         producer.commit();
+                     }else{
+                         //任何一条发送失败都应该回滚消息
+                         producer.rollback();
+                     }
+
+                }catch(Exception e){
+                    //发生异常，回滚消息
+                    producer.rollback();
+                }
+
+```
+
+通过`beginTransaction`开启一个本地事务，然后在事务内发送两条消息，只有在两条消息都发送成功的时候才能通过`commit`方法提交事务，否则都使用`rollback`回滚事务，同样，在发生异常的时候也应该回滚事务。
+
+事务还可以设置超时时间
+```java
+       //设置事务超时为10秒
+        producer.setTransactionTimeout(10);
+```
+
+超过这个时间还没有提交或者回滚的事务，将被服务器自动回滚。事务的最大超时时间不能超过服务器设置的`maxTxTimeoutInSeconds`，超过会被设置为`maxTxTimeoutInSeconds`设定的最大值。
+
+`beginTransaction`,`rollback`和`commit`本质上是跟服务器做通讯，告诉服务器开始，回滚或者提交某个事务，通讯必然涉及到通讯超时的问题，也可以设置这些事务请求的超时时间，默认为5秒：
+
+```java
+//设置事务请求超时为10秒。
+producer.setTransactionRequestTimeout(10000,TimeUnit.MILLISECONDS);
+```
+通常来说这个值不应该超过事务的时间时间。
+
+##发送XA事务消息
+
 #发送默认topic消息
 
 #定制PartitionSelector
 
 #关闭
-
 
 
 
