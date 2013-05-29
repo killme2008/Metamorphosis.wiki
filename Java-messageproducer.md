@@ -214,13 +214,88 @@ producer.setTransactionRequestTimeout(10000,TimeUnit.MILLISECONDS);
 ```
 通常来说这个值不应该超过事务的时间时间。
 
+另外，请注意，事务内可以发送多个不同的topic类型的消息，前提是可以在zookeeper上找到至少一台broker提供提供所有这些topic。下面的XA事务也是一样。
+
 ##发送XA事务消息
+
+所谓XA事务消息，是指在一个事务内除了MetaQ这个事务源之外，还有另外一个事务源参与了事务，最常见的比如数据库源。一个典型的场景是：往MetaQ发送消息，同时要向数据库插入一条数据，两个操作要么同时成功，要么同时失败。不允许出现发送消息成功，而插入数据库失败的情况，反之亦然。比如下订单这个操作，要往订单表插入一条记录，同时发送一条消息到MetaQ，执行一些异步任务如通知用户、物流，记录日志，统计分析等等，就需要分布式事务。JavaEE规范支持XA协议，也就是两阶段提交协议，更详细的关于这块的信息请参考JTA规范和J2EE规范，阅读两阶段协议的相关资料来获得。
+
+在这里我们举一个简单的例子，假设有一张订单表是这样：
+```sql
+CREATE TABLE `test`.`<table_name>` (
+	`id` int(11) NOT NULL AUTO_INCREMENT,
+	`uid` int(11) NOT NULL,
+	`address` varchar(255) NOT NULL,
+	PRIMARY KEY (`id`)
+);
+```
+要求`uid`和`address`字段都不允许为null。
+
+现在我们就要模拟一个下订单的操作，同时插入一条是记录到这张表，并且发送一条消息给MetaQ处理。
+
+首先，创建`XAMessageSessionFactory`实例，跟创建`MessageSessionFactory`类似：
+```java
+final XAMessageSessionFactory xasf = getXAMessageSessionFactory();
+```
+接下来创建`XAMessageProducer`并发布topic:
+
+```java
+ final String topic = "meta-test";
+ XAMessageProducer xaMessageProducer = xasf.createXAProducer();
+ // publish topic
+ xaMessageProducer.publish(topic);
+```
+
+`XAMessageProducer`就是一个参与分布式事务的事务源，接下来要创建一个`XADataSource`来代表数据库事务源，注意必须使用Mysql的XA数据源：
+
+```java
+        final MysqlXADataSource mysqlXADataSource = new MysqlXADataSource();
+        mysqlXADataSource
+        .setUrl("jdbc:mysql://localhost:3306/test?characterEncoding=utf8&connectTimeout=1000&autoReconnect=true");
+        mysqlXADataSource.setUser("notify");
+        mysqlXADataSource.setPassword("notify");
+        mysqlXADataSource.setPreparedStatementCacheSize(20);
+```
+
+接下来你还需要选择一个JTA实现，比如我们这里用[Atomikos](http://www.atomikos.com/)这个开源事务管理器实现，你也可以用容器内的JTA管理器，只要能获取TransactionManager即可，我们还需要一个[XATransactionTemplate](https://github.com/killme2008/Metamorphosis/blob/master/metamorphosis-example/src/main/java/com/taobao/metamorphosis/example/XATransactionTemplate.java)来包装XA事务的模板操作，我已经在例子里提供。利用这个模板来执行分布式事务：
+
+```java
+                final int uid = 100;
+                final String address = "beijing";
+
+                // we should create a template every transaction.
+                final XATransactionTemplate template = new XATransactionTemplate(tm, xads, xaMessageProducer);
+                template.executeCallback(new XACallback() {
+                    @Override
+                    public Object execute(final Connection conn, final XAMessageProducer producer, Status status)
+                            throws Exception {
+                        final PreparedStatement pstmt =
+                                conn.prepareStatement("insert into orders(uid,address) values(?,?)");
+                        pstmt.setInt(1, uid);
+                        pstmt.setString(2, address);
+                        pstmt.close();
+                        if (pstmt.executeUpdate() <= 0) {
+                            status.setRollbackOnly();
+                            return null;
+                        }
+                        if (!producer.sendMessage(new Message(topic, address.getBytes())).isSuccess()) {
+                            status.setRollbackOnly();
+                        }
+                        return null;
+                    }
+                });
+```
+
+注意在`XACallback`是如何处理发送失败或者插入失败的情况，都通过` status.setRollbackOnly();`来回滚整个分布式事务。也可以通过抛出运行时异常来回滚事务。
+
+你可以尝试将`address`设置为null来故意违反数据库约束来观察事务的回滚情况。
+
+
 
 #发送默认topic消息
 
 #定制PartitionSelector
 
 #关闭
-
 
 
