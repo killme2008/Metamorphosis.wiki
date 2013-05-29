@@ -330,8 +330,42 @@ producer.send(new Message("app-topic3","hello world".getBytes()));
 
 我们这里以`app-*`作为默认topic，如果你不想有任何前缀设置，那也可以使用`*`作为默认topic，这样就可以发送任意类型topic的消息。
 
-#定制PartitionSelector
+#定制分区选择器
 
+默认情况下，消息生产者会获取所有服务器的分区并组织成一张链表，按照broker id,partition号的顺序的排序，然后轮询发送消息到这些分区。这个轮询策略就是一个分区选择器`RoundRobinPartitionSelector`。你可以定制自己的分区选择器，只要实现`PartitionSelector`接口即可：
 
+```java
+public interface PartitionSelector {
+
+    /**
+     * 根据topic、message从partitions列表中选择分区
+     * 
+     * @param topic
+     *            topic
+     * @param partitions
+     *            分区列表
+     * @param message
+     *            消息
+     * @return
+     * @throws MetaClientException
+     *             此方法抛出的任何异常都应当包装为MetaClientException
+     */
+    public Partition getPartition(String topic, List<Partition> partitions, Message message) throws MetaClientException;
+}
+```
+
+在定制实现自己的分区选择器之后，可以在创建消息生产者的时候传入：
+
+```java
+    MessageProducer producer = sessionFactory.createProducer(new MyPartitionSelector());
+```
+
+除了`RoundRobinPartitionSelector`之外，MetaQ还提供`RandomPartitionSelector`用于随机选择分区发送。
+
+#发送顺序消息
+
+TODO
 
 #关闭
+
+消息生产者作为重量级资源，最好也作为单例存在，同时也需要明确地调用`shutdown()`方法来释放资源。
