@@ -16,3 +16,59 @@
 		<constructor-arg name="topic" value="meta-test" />
 	</bean>
 </code></pre>
+以下为生产者类：
+<pre><code>
+public class Producer {
+	private Logger logger = LoggerFactory.getLogger(Producer.class);
+
+	private MessageProducer producer;
+	private final String topic;
+
+	private Producer(MetaClientConfig metaClientConfig, String topic) {
+		super();
+		this.topic = topic;
+		try {
+			final MessageSessionFactory sessionFactory = new MetaMessageSessionFactory(metaClientConfig);
+			this.producer = sessionFactory.createProducer();
+			this.producer.publish(topic);
+		} catch (MetaClientException e) {
+			logger.warn("Create Producer ERROR ... ", e);
+		}
+	}
+
+	/**
+	 * @return the {@link #producer}
+	 */
+	public MessageProducer getProducer() {
+		return producer;
+	}
+
+	/**
+	 * @return the {@link #topic}
+	 */
+	public String getTopic() {
+		return topic;
+	}
+}
+</code></pre>
+
+以下为测试类：
+<pre><code>
+public class TestProducer {
+	public static void main(String[] args) throws MetaClientException, InterruptedException {
+		String[] locations = { "applicationContext-metaq.xml" };
+		ApplicationContext ctx = new ClassPathXmlApplicationContext(locations);
+		Producer producer = ctx.getBean(Producer.class);
+		for (int i = 0; i < 1000000; i++) {
+			// send message
+			final SendResult sendResult = producer.getProducer().sendMessage(new Message(producer.getTopic(), ("Msg_" + i).getBytes()));
+			// check result
+			if (!sendResult.isSuccess()) {
+				System.err.println("Send message failed,error message:" + sendResult.getErrorMessage());
+			} else {
+				System.out.println("Send message successfully,sent to " + sendResult.getPartition());
+			}
+		}
+	}
+}
+</code></pre>
