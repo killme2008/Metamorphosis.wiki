@@ -1,3 +1,4 @@
+本指南以1.4.5版本的java客户端为起点编写。
 * [简单例子](简单例子)
 * [消息](Java-message)
 * [客户端配置](Java-MetaClientConfig)
@@ -33,4 +34,3 @@ createTopicBrowser(String topic, int maxSize, long timeout, TimeUnit timeUnit);
 `TopicBrowser.getPartitions()`方法可以用来获取该topic下的所有分区信息。
 
 `TopicBrowser.shutdown()`用来关闭topic browser，释放资源。
-
