@@ -1,3 +1,4 @@
+本指南以1.4.5版本的java客户端为起点编写。
 * [简单例子](简单例子)
 * [消息](Java-message)
 * [客户端配置](Java-MetaClientConfig)
@@ -15,4 +16,3 @@
 #使用MetaQ作为twitter storm数据源
 
 #发送顺序消息
-
