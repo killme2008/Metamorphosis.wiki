@@ -70,6 +70,12 @@ final MessageConsumer consumer = sessionFactory.createConsumer(consumerConfig,ne
 ```
 mysql存储需要传入JDBC数据源。
 
+###第一次消费的offset初始值。
+
+前面提到`ConsumerGroup`有个`offset`参数可以设置第一次消费的时候开始的绝对偏移量，默认这个参数是0，也就是从服务端现有消息的最小偏移量开始，从头开始消费所有消息。
+
+但是，通常情况下，新的消费分组都是希望从最新的消息开始消费，`ComsumerConfig`提供了一个`setConsumeFromMaxOffset(boolean always)`方法来设置从最新位置开始消费。其中`always`参数表示是否每次消费者启动都从最新位置开始消费，这样就忽略了在消费者停止期间的消息。通常仅在测试的时候将`always`参数设置为true，以便每次测试最新的消息。除非你真的不需要消费者停止期间（比如重启间隔）的消息，否则不要将always设置为真。
+
 #订阅Topic
 创建了消费者之后，接下来我们需要订阅某些topic来消费处理。
 ##MessageListener
@@ -125,9 +131,9 @@ public interface MessageListener {
 
 ##并发处理
 
-前面在提到`ConsumerConfig`的`fetchRunnerCount`用来设定从服务端拉取数据的并发线程数目，默认是CPUs个。如果你的`MessageListener`的`getExecutor`方法返回null，也就是不提供一个线程池来处理消费，那么这些消息就会这抓取线程上处理，因此在多核机器上，这些消息其实也是并发被处理的，在单核机器上就是串行处理了（因为默认只有一个抓取线程）。
+前面在提到`ConsumerConfig`的`fetchRunnerCount`用来设定从服务端拉取数据的并发线程数目，默认是CPUs个。如果你的`MessageListener`的`getExecutor`方法返回null，也就是不提供一个线程池来处理消费，那么这些消息就会在抓取线程上处理，因此在多核机器上，这些消息其实也是并发被处理的，在单核机器上就是串行处理了（因为默认只有一个抓取线程）。
 
-但是当`getExecutor`返回一个线程池的时候，抓取线程将只负责抓取消息，消息的处理将交给你提供的线程池来处理。比如你可以设定并发30个线程来处理消息：
+但是当`getExecutor`返回一个线程池的时候，抓取线程将只负责抓取并解析出消息，消息的处理将交给你提供的线程池来处理。比如你可以设定并发30个线程来处理消息：
 
 ```java
 final ExecutorService executor = Executors.newFixedThreadPool(30);
