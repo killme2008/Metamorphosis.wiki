@@ -199,6 +199,37 @@ Message rawMsg = msg.getRawMessage();
 
 有了`MetaqTopic`和消息处理器之后，我们就可以使用`MessageListenerContainer`来真正地订阅消息了：
 
+```xml
+    <!--  listener container to subscribe topics -->
+    <bean id ="listenerContainer" class="com.taobao.metamorphosis.client.extension.spring.MessageListenerContainer"> 
+         <property name="messageSessionFactory" ref="sessionFactory"/>
+         <property name="messageBodyConverter" ref="messageBodyConverter"/>
+         <property name="subscribers">
+             <map>
+                 <entry key-ref="dateTopic" value-ref="messageListener"/>
+             </map>
+         </property>
+    </bean>
+```
 
+注意到`listenerContainer`引用到`messageSessionFactory`和`messageBodyConverter`，用于创建consumer和转换收到的消息体。`subscribes`是一个map，指定了订阅的topic以及对应的messageListener。你可以订阅多个topic。
+
+##共享订阅者
+
+同样，`MessageListenerContainer`会为每个topic创建一个`MessageConsumer`并自动调用`subscribe`和`complteSubscribe`方法。但是有时候你可能想共享`MessageConsumer`，这可以通过设置`shareConsumer`为true来实现，同样你也可以设置共享的`MessageConsumer`默认订阅的topic，比如前面的配置也可以修改为：
+
+```xml
+ <!--  listener container to subscribe topics -->
+    <bean id ="listenerContainer" class="com.taobao.metamorphosis.client.extension.spring.MessageListenerContainer"> 
+         <property name="messageSessionFactory" ref="sessionFactory"/>
+         <property name="messageBodyConverter" ref="messageBodyConverter"/>
+         <property name="shareConsumer" value="true"/>
+         <property name="defaultTopic" ref="dateTopic"/>
+         <property name="defaultMessageListener" ref="messageListener"/>
+    </bean>
+```
 
 #资源释放
+
+`MetaqMessageSessionFactoryBean`,`MetaqTemplate`,`DefaultMessageListener`和`MessageListenerContainer`都能正确地处理资源释放，无需额外代码和配置。
+
