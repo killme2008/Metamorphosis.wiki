@@ -17,18 +17,18 @@
 
 ```xml
     <!--  message session factory -->
-    <bean id="sessionFactory" class="com.taobao.metamorphosis.client.extension.spring.MetaQMessageSessionFactoryBean">
+    <bean id="sessionFactory" class="com.taobao.metamorphosis.client.extension.spring.MetaqMessageSessionFactoryBean">
         <property name="zkConnect" value="127.0.0.1:2181"/>
         <property name="zkSessionTimeoutMs" value="30000"/>
         <property name="zkConnectionTimeoutMs" value="30000"/>
         <property name="zkSyncTimeMs" value="5000"/>
     </bean>
 ```
-主要是zookeeper参数配置，需要跟服务端的zk配置保持一致。更多参数参见`AbstractMetaQMessageSessionFactory`的javadoc。
+主要是zookeeper参数配置，需要跟服务端的zk配置保持一致。更多参数参见`AbstractMetaqMessageSessionFactory`的javadoc。
 
 ##配置XA事务消息会话工厂
 
-简单地将`MetaQMessageSessionFactoryBean`替换为`XAMetaQMessageSessionFactoryBean`即可，创建的对象将是`XAMessageSessionFactory`。
+简单地将`MetaqMessageSessionFactoryBean`替换为`XAMetaqMessageSessionFactoryBean`即可，创建的对象将是`XAMessageSessionFactory`。
 
 #消息体转换器
 
@@ -70,7 +70,8 @@ MetaQ客户端提供了Java序列化实现的`JavaSerializationMessageBodyConver
 
 ```xml
  <!--  message body converter using java serialization. -->
-    <bean id="messageBodyConverter"  class="com.taobao.metamorphosis.client.extension.spring.JavaSerializationMessageBodyConverter"/>
+    <bean id="messageBodyConverter"  
+     class="com.taobao.metamorphosis.client.extension.spring.JavaSerializationMessageBodyConverter"/>
 ```
 
 #使用MetaqTemplate发送消息
@@ -117,14 +118,87 @@ MetaQ客户端提供了Java序列化实现的`JavaSerializationMessageBodyConver
     </bean>
 ```
 
-#订阅消息
+##设置默认topic
+同样，`MetaqTemplate`可设置默认topic，当使用共享MessageProducer的时候，可设置这个MessageProducer的默认topic，关于默认topic的作用参见[发送消息MessageProducer](Java-MessageProducer)一节。
 
+```xml
+   <!--  template to send messages. -->
+    <bean id ="metaqTemplate" class="com.taobao.metamorphosis.client.extension.spring.MetaqTemplate">    
+        <property name="messageSessionFactory" ref="sessionFactory"/>
+        <property name="messageBodyConverter" ref="messageBodyConverter"/>
+        <property name="shareProducer" value="true"/>
+        <property name="defaultTopic" value="*"/>
+    </bean>
+```
+
+#订阅消息
+MetaQ同样提供了一套API来支持使用Spring框架订阅消息，你除了需要编写消息处理器之外，几乎不用再写代码。
 ##配置订阅Topic
 
-例如你想订阅
+例如你想订阅topic为`date`的消息，首先需要配置该topic:
+
+```xml
+    <!--  topics to be subscribed. -->
+    <bean id = "dateTopic" class="com.taobao.metamorphosis.client.extension.spring.MetaqTopic">
+        <!-- consumer group -->
+        <property name="group" value="testGroup"/>
+        <!--  topic -->
+        <property name="topic" value="date"/>
+        <!--  max buffer size to fetch messages -->
+        <property name="maxBufferSize" value="16384"/>
+    </bean>
+```
+
+配置了订阅者的分组，想要订阅的topic以及maxBufferSize大小，更多参数见`MetaqTopic`的javadoc。
 
 ##继承DefaultMessageListener
 
+接下来创建消息处理器，继承`DefaultMessageListener`类并实现onReceiveMessages(MetaqMessage<T> msg)方法即可：
+```java
+package com.taobao.metamorphosis.example.spring;
+
+import com.taobao.metamorphosis.client.extension.spring.DefaultMessageListener;
+import com.taobao.metamorphosis.client.extension.spring.MetaqMessage;
+import java.util.Date;
+
+
+/**
+ * Process trade messages listener.
+ * 
+ * @author dennis
+ * 
+ */
+public class DateMessageListener extends DefaultMessageListener<Date> {
+
+    @Override
+    public void onReceiveMessages(MetaqMessage<Date> msg) {
+        Date date = msg.getBody();
+        System.out.println("receive date message:" + date);
+    }
+
+}
+```
+
+`onReceiveMessages`收到的是封装`Message`后的`MetaqMessage`对象，它会使用你配置的消息体转换器将byte数组转换成`java.util.Date`对象，你可以直接通过`getBody`获取上文`metaqTemplate`例子中发送的日期对象。当然，如果你还需要原始的`Message`对象，可以通过`getRawMessage()`方法获取:
+```java
+Message rawMsg = msg.getRawMessage();
+```
+
+编写好消息处理器之后，需要配置消息处理器：
+
+```xml
+ <!--  message listener -->
+    <bean id= "messageListener" class="com.taobao.metamorphosis.example.spring.DateMessageListener">
+        <!--  threads to process these messages. -->
+        <property name="processThreads" value="10"/>
+    </bean>
+```
+`processThreads`设置用于处理消息的线程数，如果为0或者负数表示在抓取线程中处理消息。
+
 ##配置MessageListenerContainer
+
+有了`MetaqTopic`和消息处理器之后，我们就可以使用`MessageListenerContainer`来真正地订阅消息了：
+
+
 
 #资源释放
