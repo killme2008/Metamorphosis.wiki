@@ -3,7 +3,7 @@
 ##MetaQ 1.4.5更新日志
 
 1.新功能：
-* MetaQ终于有了一个Web管理平台，默认访问http://[host]:8120即可访问管理平台。使用管理平台可以查询本机和集群信息，查询Topic信息以及某个消费分组的消费信息，查询日志信息，重载配置文件等。
+* MetaQ终于有了一个Web管理平台，默认访问http://[host]:8120即可访问管理平台。使用管理平台可以查询本机和集群信息，查询Topic信息以及某个消费分组的消费信息，查询日志信息，重载配置文件等。P.S. 整个管理平台基于Clojure语言实现。
 * 大幅度改进XA事务实现（两阶段提交协议支持分布式事务），消除了原来无法运作在broker集群的限制。
 * 提供了全新的Spring框架支持API，简化Java客户端配置和编程，具体见[Spring框架支持](https://github.com/killme2008/Metamorphosis/wiki/Spring-Supports)
 * 新增`TopicBrowser` API，用于遍历某个Topic下的所有消息。
