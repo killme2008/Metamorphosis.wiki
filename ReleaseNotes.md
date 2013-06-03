@@ -8,6 +8,7 @@
 * 提供了全新的Spring框架支持API，简化Java客户端配置和编程，具体见[Spring框架支持](https://github.com/killme2008/Metamorphosis/wiki/Spring-Supports)
 * 新增`TopicBrowser` API，用于遍历某个Topic下的所有消息。
 * 改动同步复制，在slave写入失败情况下将自动移除master，并且自动检测恢复。
+* 改进对Storm框架支持，升级spout支持storm 0.8 API。
 
 2.API改进：
 * `Message`消息对象新增`setRollbackOnly()`方法，用于主动回滚消息。
@@ -42,6 +43,7 @@ checkSlaveIntervalInMills=100
 * 升级gecko到1.1.3版本，修复并发隐患。
 * 升级aviator到2.3.0版本。
 * 部分bug修复。
+* 改进分布式事务，改进spring框架支持例子。
 
 5.升级指南:
 * 服务端和客户端都保持向前兼容。但是如果你是从1.4.3之前版本升级上来的，请先升级服务端，再升级客户端。
