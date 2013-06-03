@@ -33,6 +33,7 @@ checkSlaveIntervalInMills=100
 * Java客户端新增环境变量`metaq.client.loopback.connection.enable`，用于设置对于本机服务器，是否优先使用网络回路连接，节省带宽。默认不启用。
 * `env.sh`新增选项`export enableHttp=false`，用于设置服务端是否启用HTTP RESTFull接口。如果启用，用户可以通过HTTP方式发送或者消费消息。
 * 添加`locaMetaServer.bat`脚本，用于windows环境下启动内嵌zookeeper模式的MetaQ服务器。
+* 移除服务端diamond相关配置。
 
 4.其他改进：
 * 提供了详细的[Java客户端用户指南](https://github.com/killme2008/Metamorphosis/wiki/Java-Client-Guide)。
