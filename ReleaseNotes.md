@@ -2,14 +2,14 @@
 
 ##MetaQ 1.4.5更新日志
 
-1. 新功能：
+1.新功能：
 * MetaQ终于有了一个Web管理平台，默认访问http://[host]:8120即可访问管理平台。使用管理平台可以查询本机和集群信息，查询Topic信息以及某个消费分组的消费信息，查询日志信息，重载配置文件等。
 * 大幅度改进XA事务实现（两阶段提交协议支持分布式事务），消除了原来无法运作在broker集群的限制。
 * 提供了全新的Spring框架支持API，简化Java客户端配置和编程，具体见[Spring框架支持]
 * 新增`TopicBrowser` API，用于遍历某个Topic下的所有消息。
 * 改动同步复制，在slave写入失败情况下将自动移除master，并且自动检测恢复。
 
-2. API改进：
+2.API改进：
 * `Message`消息对象新增`setRollbackOnly()`方法，用于主动回滚消息。
 * `ConsumerConfig`消费者配置新增方法`setConsumeFromMaxOffset(boolean always)`用于设置是否每次consumer启动都从最新位置开始消费。
 * 新增分区选择器`RandomPartitionSelector`，用于随机发送消息。
@@ -18,7 +18,7 @@
 * `MessageSessionFactory`新增方法`createTopicBrowser`用于创建`TopicBrowser`。
 * Spring框架支持相关API。
 
-3. 配置和脚本变更：
+3.配置和脚本变更：
 * 服务端新增配置项`dashboardHttpPort`用于设置web管理平台的HTTP端口，默认是`8120`端口。
 * 同步复制Master配置新增三个选项：
 ```ruby
@@ -34,7 +34,7 @@ checkSlaveIntervalInMills=100
 * `env.sh`新增选项`export enableHttp=false`，用于设置服务端是否启用HTTP RESTFull接口。如果启用，用户可以通过HTTP方式发送或者消费消息。
 * 添加`locaMetaServer.bat`脚本，用于windows环境下启动内嵌zookeeper模式的MetaQ服务器。
 
-4. 其他改进：
+4.其他改进：
 * 提供了详细的Java客户端用户指南。
 * 移除了一些不再需要的淘宝类库依赖。
 * 修复Javadoc乱码问题，新的文档看这个。
@@ -42,7 +42,7 @@ checkSlaveIntervalInMills=100
 * 升级aviator到2.3.0版本。
 * 部分bug修复。
 
-5. 升级指南:
+5.升级指南:
 * 服务端和客户端都保持向前兼容。但是如果你是从1.4.3之前版本升级上来的，请先升级服务端，再升级客户端。
 * 服务端可无缝升级，如果你同一台机器跑了多个broker，需要明确配置每个broker的`dashboardHttpPort`，防止冲突。
 * 客户端也可以无缝升级，推荐使用Spring框架的朋友采用新API来简化编程。
