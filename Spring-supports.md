@@ -163,7 +163,7 @@ import java.util.Date;
 
 
 /**
- * Process trade messages listener.
+ * Process date messages listener.
  * 
  * @author dennis
  * 
