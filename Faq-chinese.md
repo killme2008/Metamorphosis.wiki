@@ -85,6 +85,16 @@ hostName = x.x.x.x
 
 将启用此功能。默认该选项是关闭的，主要原因是考虑到master-slave配置下，很可能消费者先从master消费，做重新负载均衡后可能从slave消费，因为master的消息可能比slave多（因为复制延迟的存在），那么消费者的offset在master上的会比在slave上的大，从slave消费的时候会被更新offset（缩小），导致消息的重复消费，因此这个选项默认被关闭。
 
+##如何做消息去重？
+
+MetaQ并不保证消息不会被重复消费，因此消费端需要自己处理消息重复的问题。通常有这么几种解决方案，都是基于message id的唯一性做去重：
+
+* 内存内维护一个LRU map，保存最近消费的message id，消费成功的消息id放入缓存，每次消费前判断消息id是否在缓存内存在。
+* 不使用LRU map，而是使用布隆过滤器。
+* 不使用内存内缓存，而是使用集中式缓存，比如memcached,redis等。
+
+
+
 ##如何优化metamorphosis性能？
 
 TODO
