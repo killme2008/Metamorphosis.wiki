@@ -12,7 +12,7 @@
 这里包括一些MetaQ的高级应用，比如使用log4j appender发送消息作为日志框架，Twitter storm集成以及发送顺序消息等。
 
 #使用log4j扩展发送消息
-
+参见 [使用Log4j发送消息](使用Log4j扩展发送消息)
 #使用MetaQ作为twitter storm数据源
 
 #发送顺序消息
