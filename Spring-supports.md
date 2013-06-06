@@ -9,7 +9,7 @@
 * [Spring框架支持](Spring-Supports)
 * [高级主题](Java-AdvanceTopics)
 
-在阅读本节之前，建议您先阅读前面的章节，系统了解客户端API的使用。从1.4.5开始，MetaQ提供了一套API用来支持Spring框架，基本形式类似spring对JMS的支持。
+在阅读本节之前，建议您先阅读前面的章节，系统了解客户端API的使用。从1.4.5开始，MetaQ提供了一套API用来支持Spring框架，基本形式类似spring对JMS的支持。下面的例子只在spring 3.0框架下测试通过，没有测试spring 2.x版本。
 
 #配置消息会话工厂
 
