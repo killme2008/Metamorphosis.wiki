@@ -93,7 +93,9 @@ MetaQ并不保证消息不会被重复消费，因此消费端需要自己处理
 * 不使用LRU map，而是使用布隆过滤器。
 * 不使用内存内缓存，而是使用集中式缓存，比如memcached,redis等。
 
+##如何将MetaQ作为Twitter Storm的Spout数据源？
 
+参见[Java客户端高级主题](wiki/Java-AdvanceTopics)
 
 ##如何优化metamorphosis性能？
 
