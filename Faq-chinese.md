@@ -95,7 +95,7 @@ MetaQ并不保证消息不会被重复消费，因此消费端需要自己处理
 
 ##如何将MetaQ作为Twitter Storm的Spout数据源？
 
-参见[Java客户端高级主题](wiki/Java-AdvanceTopics)
+参见[Java客户端高级主题](Java-AdvanceTopics)
 
 ##如何优化metamorphosis性能？
 
