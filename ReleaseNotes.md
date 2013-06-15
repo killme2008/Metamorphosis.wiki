@@ -1,5 +1,14 @@
 #Metaq release notes
 
+##MetaQ 1.4.5.1更新日志
+
+小版本更新，主要解决客户端的问题，包括：
+* Spring API支持spring 2.5版本。
+* 允许`MessageListenerContainer`注入自定义的`RejectConsumptionHandler`。参见issue 64.
+* 改进consumer负载均衡，避免意外异常。
+
+
+
 ##MetaQ 1.4.5更新日志
 
 1.新功能：
