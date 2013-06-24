@@ -5,6 +5,8 @@
 * Impl consumer API for python/ruby.
 * Backup offsets, and provide API to recover offset from backups.
 * Added transactions management to dashboard.
+* Impl ruby consumer API
+* Impl message filter for consumers.
 
 ## 1.4.5
 
