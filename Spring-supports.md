@@ -212,6 +212,12 @@ Message rawMsg = msg.getRawMessage();
     </bean>
 ```
 
+在某些版本到Spring里，可能要求`subscribers`的配置是这样：
+
+```xml
+<entry key="bean:name=testTopic" value-ref="messageListener"/>
+```
+
 注意到`listenerContainer`引用到`messageSessionFactory`和`messageBodyConverter`，用于创建consumer和转换收到的消息体。`subscribes`是一个map，指定了订阅的topic以及对应的messageListener。你可以订阅多个topic。
 `MessageListenerContainer`同时可以配置全局的`RejectConsumptionHandler`。
 
