@@ -212,7 +212,7 @@ Message rawMsg = msg.getRawMessage();
     </bean>
 ```
 
-在某些版本到Spring里，可能要求`subscribers`的配置是这样：
+在某些版本的Spring里，可能要求`subscribers`的配置是这样：
 
 ```xml
 <entry key="bean:name=testTopic" value-ref="messageListener"/>
