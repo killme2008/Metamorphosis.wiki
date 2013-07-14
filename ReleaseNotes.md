@@ -1,10 +1,10 @@
 #Metaq release notes
 
-##MetaQ 1.4.6更新日志：
+##MetaQ 1.4.6.1更新日志：
 
 1.新功能：
 * 新增`com.taobao.metamorphosis.consumer.ConsumerMessageFilter`接口，用于实现服务端和客户端的消息过滤，具体见[Java客户端指南高级主题](https://github.com/killme2008/Metamorphosis/wiki/Java-AdvanceTopic)。消费者可以过滤消费特定的消息。
-* Dashboard支持RESTFul API，用于查询Broker信息，具体见[Dashboard API]()
+* Dashboard支持RESTFul API，用于查询Broker信息，具体见[Dashboard API](https://github.com/killme2008/Metamorphosis/wiki/dashboard_rest_api)
 * 新增`com.taobao.metamorphosis.client.consumer.MessageIdCache`接口，用于实现消费者的消息去重，防止重复消费，默认提供一个LRU的内存实现，具体见[Java客户端指南高级主题](https://github.com/killme2008/Metamorphosis/wiki/Java-AdvanceTopic)。
 
 2.配置变更：
@@ -18,7 +18,7 @@
 * 将进程pid加入默认的consumer id。
 * 改进LocalOffsetStorage的实现，感谢网友横云断羚的建议。
 * 改进事务超时的异常提示。
-* 修复bug，具体见[milestone]()
+* 修复bug，具体见[milestone](https://github.com/killme2008/Metamorphosis/issues?milestone=4&page=1&state=closed)
 
 4.API变更：
 * 废弃`com.taobao.metamorphosis.client.consumer.MessageIterator`，推荐用`com.taobao.metamorphosis.consumer.MessageIterator`类。
