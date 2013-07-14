@@ -1,5 +1,10 @@
 #Metaq release notes
 
+##下载
+
+* [Google Code](https://code.google.com/p/meta-queue/downloads/list)
+* [我的个人主页](http://fnil.net/downloads/index.html)
+
 ##MetaQ 1.4.6.1更新日志：
 
 1.新功能：
