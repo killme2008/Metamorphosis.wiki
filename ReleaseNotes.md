@@ -1,13 +1,34 @@
 #Metaq release notes
 
+##MetaQ 1.4.6更新日志：
+
+1.新功能：
+* 新增`com.taobao.metamorphosis.consumer.ConsumerMessageFilter`接口，用于实现服务端和客户端的消息过滤，具体见[Java客户端指南高级主题](https://github.com/killme2008/Metamorphosis/wiki/Java-AdvanceTopic)。消费者可以过滤消费特定的消息。
+* Dashboard支持RESTFul API，用于查询Broker信息，具体见[Dashboard API]()
+* 新增`com.taobao.metamorphosis.client.consumer.MessageIdCache`接口，用于实现消费者的消息去重，防止重复消费，默认提供一个LRU的内存实现，具体见[Java客户端指南高级主题](https://github.com/killme2008/Metamorphosis/wiki/Java-AdvanceTopic)。
+
+2.配置变更：
+
+* Topic配置，新增配置消费者的过滤器功能，类似`group.xxxGroup=com.test.MyConsumerMessageFilter`，用于配置特定消费分组的消息过滤器，具体见[Java客户端指南高级主题](https://github.com/killme2008/Metamorphosis/wiki/Java-AdvanceTopic)。
+
+3.功能改进和Bug修复：
+
+* 修复Dashboard无法处理超过Integer.MAX_VALUE范围的offset的bug。
+* 改进支持Storm的`MetaqSpout`，使用回滚替代异常来回滚消息。
+* 将进程pid加入默认的consumer id。
+* 改进LocalOffsetStorage的实现，感谢网友横云断羚的建议。
+* 改进事务超时的异常提示。
+* 修复bug，具体见[milestone]()
+
+4.API变更：
+* 废弃`com.taobao.metamorphosis.client.consumer.MessageIterator`，推荐用`com.taobao.metamorphosis.consumer.MessageIterator`类。
+
 ##MetaQ 1.4.5.1更新日志
 
 小版本更新，主要解决客户端的问题，包括：
 * Spring API支持spring 2.5版本。
 * 允许`MessageListenerContainer`注入自定义的`RejectConsumptionHandler`。参见issue 64.
 * 改进consumer负载均衡，避免意外异常。
-
-
 
 ##MetaQ 1.4.5更新日志
 
