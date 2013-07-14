@@ -28,6 +28,8 @@
 4.API变更：
 * 废弃`com.taobao.metamorphosis.client.consumer.MessageIterator`，推荐用`com.taobao.metamorphosis.consumer.MessageIterator`类。
 
+5.依赖类库升级,quartz升级到2.1.7，gecko升级到1.1.4，zkclient升级到0.3版本等。
+
 ##MetaQ 1.4.5.1更新日志
 
 小版本更新，主要解决客户端的问题，包括：
