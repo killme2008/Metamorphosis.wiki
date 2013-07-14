@@ -21,7 +21,7 @@
 * 修复Dashboard无法处理超过Integer.MAX_VALUE范围的offset的bug。
 * 改进支持Storm的`MetaqSpout`，使用回滚替代异常来回滚消息。
 * 将进程pid加入默认的consumer id。
-* 改进LocalOffsetStorage的实现，感谢网友横云断羚的建议。
+* 改进LocalOffsetStorage的实现，感谢网友横云断岭的建议。
 * 改进事务超时的异常提示。
 * 修复bug，具体见[milestone](https://github.com/killme2008/Metamorphosis/issues?milestone=4&page=1&state=closed)
 
