@@ -212,6 +212,58 @@ consumer.setRejectConsumptionHandler(new SimpleMessageConsumer.DropPolicy());
 
 消息处理器的`recieveMessages`方法应该可以响应中断，也就是说在处理线程被中断的情况下应该抛出`InterruptException`来响应。中断可能发生在consumer之间做重新负载均衡或者关闭的时候，正确的响应中断可以优雅地暂停或者停止处理线程的当前任务。关于线程中断的处理参阅《Java并发编程实践》一书。
 
+##消息过滤
+
+从1.4.6版本开始，我们引入了新的`ConsumerMessageFilter`接口，用于消费者过滤消息，在某些场景下你可能只想消费一个topic下满足一定要求的消息：
+
+```java
+public interface ConsumerMessageFilter {
+    /**
+     * Test if the filter can accept a metaq message.Any exceptions threw by
+     * this method means the message is not accepted.This method must be
+     * thread-safe.
+     * 
+     * @param group
+     * @param message
+     * @return true if it accepts.
+     */
+    public boolean accept(String group, Message message);
+}
+
+```
+
+这个接口的实现必须是线程安全的，抛出任何异常都将被认为消息不被接受，也就是忽略消费。如果可以消费，返回true就可。
+
+比如下面这个实现，只接收消息属性为`accept`的消息：
+
+```java
+package com.taobao.metamorphosis.example.filter;
+
+import com.taobao.metamorphosis.Message;
+import com.taobao.metamorphosis.consumer.ConsumerMessageFilter;
+
+
+public class AttributeMessageFilter implements ConsumerMessageFilter {
+
+    @Override
+    public boolean accept(String group, Message message) {
+        if (message.getAttribute() == null) {
+            return false;
+        }
+        return message.getAttribute().equals("accept");
+    }
+
+}
+```
+
+在订阅的`subscribe`方法传入该实现：
+
+```java
+    messageConsumer.subscribe(topic, 1024*1024, messageListener, new AttributeMessageFilter());
+```
+
+那么`messageListener`将只接收符合条件的消息。
+
 #关闭
 
 consumer同样使用shutdown方法来关闭：
