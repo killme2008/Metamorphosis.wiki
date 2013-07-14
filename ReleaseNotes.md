@@ -8,13 +8,13 @@
 ##MetaQ 1.4.6.1更新日志：
 
 1.新功能：
-* 新增`com.taobao.metamorphosis.consumer.ConsumerMessageFilter`接口，用于实现服务端和客户端的消息过滤，具体见[Java客户端指南高级主题](https://github.com/killme2008/Metamorphosis/wiki/Java-AdvanceTopic)。消费者可以过滤消费特定的消息。
+* 新增`com.taobao.metamorphosis.consumer.ConsumerMessageFilter`接口，用于实现服务端和客户端的消息过滤，具体见[Java客户端指南高级主题](https://github.com/killme2008/Metamorphosis/wiki/Java-AdvanceTopics)。消费者可以过滤消费特定的消息。
 * Dashboard支持RESTFul API，用于查询Broker信息，具体见[Dashboard API](https://github.com/killme2008/Metamorphosis/wiki/dashboard_rest_api)
-* 新增`com.taobao.metamorphosis.client.consumer.MessageIdCache`接口，用于实现消费者的消息去重，防止重复消费，默认提供一个LRU的内存实现，具体见[Java客户端指南高级主题](https://github.com/killme2008/Metamorphosis/wiki/Java-AdvanceTopic)。
+* 新增`com.taobao.metamorphosis.client.consumer.MessageIdCache`接口，用于实现消费者的消息去重，防止重复消费，默认提供一个LRU的内存实现，具体见[Java客户端指南高级主题](https://github.com/killme2008/Metamorphosis/wiki/Java-AdvanceTopics)。
 
 2.配置变更：
 
-* Topic配置，新增配置消费者的过滤器功能，类似`group.xxxGroup=com.test.MyConsumerMessageFilter`，用于配置特定消费分组的消息过滤器，具体见[Java客户端指南高级主题](https://github.com/killme2008/Metamorphosis/wiki/Java-AdvanceTopic)。
+* Topic配置，新增配置消费者的过滤器功能，类似`group.xxxGroup=com.test.MyConsumerMessageFilter`，用于配置特定消费分组的消息过滤器，具体见[Java客户端指南高级主题](https://github.com/killme2008/Metamorphosis/wiki/Java-AdvanceTopics)。
 
 3.功能改进和Bug修复：
 
