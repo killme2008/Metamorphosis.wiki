@@ -93,6 +93,12 @@ MetaQ并不保证消息不会被重复消费，因此消费端需要自己处理
 * 不使用LRU map，而是使用布隆过滤器。
 * 不使用内存内缓存，而是使用集中式缓存，比如memcached,redis等。
 
+从1.4.6开始，我们提供了`MessageIdCache`接口用于统一做消息去重，具体见[Java客户端高级主题](https://github.com/killme2008/Metamorphosis/wiki/Java-advancetopics)一节。
+
+##如何针对特定消费分组做消息过滤？
+我只是想消费topic下的部分满足条件的消息，也就是消息过滤，具体见
+[Java客户端高级主题](https://github.com/killme2008/Metamorphosis/wiki/Java-advancetopics)一节
+
 ##如何将MetaQ作为Twitter Storm的Spout数据源？
 
 参见[Java客户端高级主题](Java-AdvanceTopics)
