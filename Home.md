@@ -6,6 +6,11 @@ Welcome to the Metamorphosis wiki!
 * [Design](wiki/design)
 * [Roadmap](wiki/roadmap)
 
+#下载
+
+* [Google Code](https://code.google.com/p/meta-queue/downloads/list)
+* [我的个人主页](http://fnil.net/downloads/index.html)
+
 #中文
 * [介绍](wiki/介绍)
 * [基础概念和术语定义](wiki/概念和术语)
