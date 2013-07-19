@@ -173,7 +173,7 @@ Maven引用MetaQ storm spout:
 <dependency>
     <groupId>com.taobao.metamorphosis</groupId>
     <artifactId>metamorphosis-storm-spout</artifactId>
-    <version>1.4.5</version>
+    <version>1.4.6.2</version>
 </dependency>
 ```
 
