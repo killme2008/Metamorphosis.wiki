@@ -5,6 +5,16 @@
 * [Google Code](https://code.google.com/p/meta-queue/downloads/list)
 * [我的个人主页](http://fnil.net/downloads/index.html)
 
+##MetaQ 1.4.6.2更新日志：
+
+1.服务器：
+* 修复dashboard的title显示错误的bug。
+
+2.客户端，推荐已经升级到1.4.6.1的朋友升级到此版本，变更如下：
+* 修复Spring支持API无法运行在Spring 2.x版本的bug，感谢网友elvis.wangyi
+* 改进consumer负载均衡，减少产生重复消息的可能，降低重复性的重新负载均衡的次数。
+
+
 ##MetaQ 1.4.6.1更新日志：
 
 1.新功能：
