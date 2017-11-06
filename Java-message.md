@@ -11,7 +11,7 @@
 
 消息作为逻辑业务的载体，在不同系统之间流转，而流转的中介就是所谓消息中间件MQ。可以这么比喻，消息是邮包，而MQ就是邮局，你只要将邮包交给邮局，写好收件人信息，那么邮局就会将你的邮包正确投递给收件人。
 
-# 属性
+### 属性
 
 MetaQ的消息在Java客户端里是`com.taobao.metamorphosis.Message`类，它主要包括这么几个属性：
 
@@ -28,7 +28,7 @@ MetaQ的消息在Java客户端里是`com.taobao.metamorphosis.Message`类，它�
 
 我们通过一些例子来熟悉这些属性。
 
-# 创建消息
+### 创建消息
 
 创建不带属性的消息：
 ```java
@@ -49,7 +49,7 @@ System.out.println(msg.hasAttribute()); //true
 ```
 消息属性只是一个简单的字符串，通常你可以利用消息属性来传递一些额外信息给生产者或者消费者，用来做分区选择或者消息过滤。
 
-# 只读消息
+### 只读消息
 ```java
 msg.setReadOnly(true);
 System.out.println(msg.isReadOnly()); //true
@@ -59,7 +59,7 @@ msg.setTopic(newTopic); //set new topic successfully.
 ```
 将消息设置为只读后，再尝试修改消息的topic或者data，都会抛出`IllegalStateException`异常。一般你会将消息设置为只读来防止消息的意外修改。
 
-# 发送后获取id和分区
+### 发送后获取id和分区
 
 ```java
 SendResult rt = producer.send(msg);
@@ -70,6 +70,6 @@ int partition = part.getPartition();
 ```
 发送后，`MessageProducer`会自动地将服务端返回的id和分区信息填入message。
 
-# 消息回滚
+### 消息回滚
 
 消息的回滚将在消息的消费者一节介绍。
