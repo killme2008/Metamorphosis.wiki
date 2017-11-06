@@ -9,11 +9,11 @@
 * [Spring框架支持](Spring-Supports)
 * [高级主题](Java-AdvanceTopics)
 
-#消息生产者
+## 消息生产者
 
 MQ系统的三个角色：生产者，消费者和队列。生产者作为消息内容的提供商，是整个系统的驱动者。生产者发送消息到队列服务器，消费者从队列服务器获取消息并消费。三者分工明确，密切协作来完成异步任务。
 
-#创建生产者
+## 创建生产者
 
 在[上一节](Java-SessionFactory)创建了消息会话工厂后，就可以通过工厂来创建消息生产者，这都是通过`createProducer`方法：
 
@@ -43,12 +43,12 @@ MQ系统的三个角色：生产者，消费者和队列。生产者作为消息
 ```
 例如，这里我们发布了两个topic：`topic1`和`topic2`，接下来就可以尝试发送这些主题的消息。
 
-##发布的topic没有服务器提供
+### 发布的topic没有服务器提供
 
 我们发布了`meta-test`的主题，然后希望zookeeper告诉我们哪里有提供`meta-test`主题的队列服务的服务器，但是zookeeper可能找不到提供这个主题服务的服务器，那么在发送消息的时候就会看到这样的异常：
 `There is no aviable partition for topic meta-test,maybe you don't publish it at first?`，这种情况你必须检查你的服务器是否配置了`meta-test`这个topic，并且客户端和服务器的zookeeper配置也保持一致。
 
-#发送消息
+## 发送消息
 
 在[消息](Java-message)一节，我们已经介绍了怎么创建消息，现在我们要做的就是调用`send`方法将创建的消息发送出去：
 ```java
@@ -81,7 +81,7 @@ MQ系统的三个角色：生产者，消费者和队列。生产者作为消息
      producer.send(message, 5000, TimeUnit.MILLISECONDS);
 ```
 
-#异步发送
+## 异步发送
 
 同步发送会阻塞当前线程，直到服务端返回发送结果或者超时才能解除阻塞。现在应用都讲究异步化，因此`MessageProducer`还提供了异步发送的方法，采用经典的回调方式：
 
@@ -115,7 +115,7 @@ MQ系统的三个角色：生产者，消费者和队列。生产者作为消息
 异步的`send`方法就没有返回结果了，发送结果通过`onMessageSent`返回给回调对象。同样，异步的`send`方法也有指定超时的重载版本`send(message, callback, timeout, timeUnit)`
 
 
-#异步发送的流控
+### 异步发送的流控
 
 异步发送消息，在发送结果从服务端返回之前，你传入的callback对象会一直在内存里，由于异步的`send`方法不会阻塞，因此理论上你不断地异步发送消息，注册无穷多个callback到生产者那里等待通知。但是由于内存是有限的，很可能过多的callback对象会导致内存爆满并频繁发生Full GC，导致服务彻底不可用。因此异步发送应该做一定的流量控制限制，比如这里提供一个简单的例子，使用信号量做流控：
 
@@ -168,11 +168,11 @@ MQ系统的三个角色：生产者，消费者和队列。生产者作为消息
 
 这里只是一个简单的流控示范，你也可以用有限的阻塞队列等方式来实现流控。
 
-#发送事务消息
+## 发送事务消息
 
 MetaQ支持发送事务消息，包括本地事务和支持XA协议（二阶段提交协议）的分布式事务。
 
-#发送本地事务消息
+### 发送本地事务消息
 
 所谓本地事务消息，通俗来说就是批量发送一批消息，要么同时发送成功，要么同时发送失败，保证事务的ACID的特性。`MessageProducer`类有`beginTransaction()`，`commit()`和`rollback()`方法用来控制一个本地事务，一个具体的例子：
 
@@ -217,7 +217,7 @@ producer.setTransactionRequestTimeout(10000,TimeUnit.MILLISECONDS);
 
 另外，请注意，事务内可以发送多个不同的topic类型的消息，前提是可以在zookeeper上找到至少一台broker提供提供所有这些topic。下面的XA事务也是一样。
 
-##发送XA事务消息
+### 发送XA事务消息
 
 所谓XA事务消息，是指在一个事务内除了MetaQ这个事务源之外，还有另外一个事务源参与了事务，最常见的比如数据库源。一个典型的场景是：往MetaQ发送消息，同时要向数据库插入一条数据，两个操作要么同时成功，要么同时失败。不允许出现发送消息成功，而插入数据库失败的情况，反之亦然。比如下订单这个操作，要往订单表插入一条记录，同时发送一条消息到MetaQ，执行一些异步任务如通知用户、物流，记录日志，统计分析等等，就需要分布式事务。JavaEE规范支持XA协议，也就是两阶段提交协议，更详细的关于这块的信息请参考JTA规范和J2EE规范，阅读两阶段协议的相关资料来获得。
 
@@ -293,18 +293,18 @@ final XAMessageSessionFactory xasf = new XAMetaMessageSessionFactory(metaClientC
 
 `XAMessageProducer`跟`MessageProducer`类似，同样可设置事务超时和事务请求超时，恕不赘述。
 
-##分布式事务的迁移
+### 分布式事务的迁移
 
 `XAMessageProducer`有一个全局唯一的标识符，可以通过`getUniqueQualifier()`获取，这个标识符必须全局唯一，它将被保存在MetaQ和TransactionManager的事务日志里，用于追踪和标识。
 
 当运行这个分布式事务的某台机器要做迁移，必须同时迁移TransactionManager的事务日志（为了recover事务），为了保证在不同机器之间做到平滑迁移，`XAMessageProducer`的标识符最好明确设置成一个不变的有意义的全局标识符，默认的标识符跟机器hostname绑定，你可以通过`setUniqueQualifier`方法明确修改这个标识符。
 
-##挂起的分布式事务的处理
+### 挂起的分布式事务的处理
 
 TODO
 
 
-#发送默认topic消息
+## 发送默认topic消息
 
 MetaQ的topic必须首先在服务端配置，生产者才可以发送这个Topic的消息。但是常常会有这样的需求，希望能发送任何类型topic的消息，而不是每次都要在MetaQ服务端配置topic。这可以通过设置`MessageProducer`的默认topic来实现。假设你发送topic1的消息，当生产者在zookeeper上找不到提供topic1的服务器，那就会选择提供默认topic的服务器来发送这条消息。
 
@@ -331,7 +331,7 @@ producer.send(new Message("app-topic3","hello world".getBytes()));
 
 我们这里以`app-*`作为默认topic，如果你不想有任何前缀设置，那也可以使用`*`作为默认topic，这样就可以发送任意类型topic的消息。
 
-#定制分区选择器
+## 定制分区选择器
 
 默认情况下，消息生产者会获取所有服务器的分区并组织成一张链表，按照broker id,partition号的顺序的排序，然后轮询发送消息到这些分区。这个轮询策略就是一个分区选择器`RoundRobinPartitionSelector`。你可以定制自己的分区选择器，只要实现`PartitionSelector`接口即可：
 
@@ -363,10 +363,10 @@ public interface PartitionSelector {
 
 除了`RoundRobinPartitionSelector`之外，MetaQ还提供`RandomPartitionSelector`用于随机选择分区发送。
 
-#发送顺序消息
+## 发送顺序消息
 
 TODO
 
-#关闭
+## 关闭
 
 消息生产者作为重量级资源，最好也作为单例存在，同时也需要明确地调用`shutdown()`方法来释放资源。
