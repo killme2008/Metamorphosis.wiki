@@ -10,14 +10,14 @@
 * [高级主题](Java-AdvanceTopics)
 
 在消息生产者发送消息成功后，消息就存储在服务端的数据目录里(服务端`dataPath`配置的目录），按照`topic-partition`的目录格式存储。接下来，消息的消费者就需要消费这些消息，这一节就是讲述如何消费某个topic下的消息。
-#配置消费者
+## 配置消费者
 每个Java的消费者都需要一个`ConsumerConfig`的配置实例。
-##消费者分组
+### 消费者分组
 在MetaQ里，消费者被认为是一个集群，也就是说认为是有一组的机器在共同分担消费一个topic。因此消费者配置`ConsumerConfig`中最重要的配置是group，每个消费者都必须告诉MetaQ它属于哪个group，然后MetaQ会找出这个group下所有注册上来的消费者，在他们之间做负载均衡，共同消费一个或多个topic。注意，不同group之间可以认为是不同的消费者，他们消费同一个topic下的消息的进度是不同。
 
 举例来说，假设你有一个topic为`business-logs`，是所有业务系统的日志。然后现在你对这些日志要做两个事情：一个是存储到HDFS这样的分布式文件系统，以便后续做分析处理；以个是Twitter Storm这样的实时分析系统，做实时的数据分析、告警和展现。显然，这里你就需要两个group，比如我们有一个group叫`hdfs-writer`，它有三台机器同时消费`business-logs`，将日志存储到HDFS集群。同时，你也有另一个group叫`storm-spouts`，有5台机器用来给storm集群喂数据。这两个group是隔离，虽然是消费同一个topic，但是两者是消费进度（消费了多少个消息，等待消费多少个消息等信息）是不同的。但是同一个group内，例如`hdfs-writer`的三台机器，这三台机器是共同消费`business-logs`下的消息，同一条消息只会被这`hdfs-writer`三台机器中的一台处理，但是这条消息还会被`twitter-spouts`等其他分组内的某一台机器消费。
 
-##创建ConsumerConfig
+### 创建ConsumerConfig
 
 创建ConsumerConfig并传入分组名称：
 ```java
@@ -37,7 +37,7 @@ ConsumerConfig consumerConfig = new ConsumerConfig(group);
 
 这些参数都有相应的getter/setter方法来设置。
 
-#创建消费者
+## 创建消费者
 
 通过`MessageSessionFactory`的`createConsumer`方法即可创建消费者：
 
@@ -45,7 +45,7 @@ ConsumerConfig consumerConfig = new ConsumerConfig(group);
  final MessageConsumer consumer = sessionFactory.createConsumer(consumerConfig);
 ```
 
-##Offset的存储
+### Offset的存储
 
 MetaQ的消费模型是一种拉取的模型，消费者根据上次消费数据的绝对偏移量(offset)从服务端的数据文件中拉取后面的数据继续消费，因此这个offset信息就非常关键，需要可靠地保存。默认情况下，MetaQ是将offset信息保存在你使用的zookeeper集群上，也就是`ZkOffsetStorage`所做的事情，它实现了`OffsetStorage`接口。通常这样的保存是可靠并且安全的，但是有时候可能你也需要其他选项，目前还提供两个不同的`OffsetStorage`实现：
 
@@ -71,15 +71,15 @@ final MessageConsumer consumer = sessionFactory.createConsumer(consumerConfig,ne
 ```
 mysql存储需要传入JDBC数据源。
 
-###第一次消费的offset初始值。
+#### 第一次消费的offset初始值。
 
 前面提到`ConsumerConfig`有个`offset`参数可以设置第一次消费的时候开始的绝对偏移量，默认这个参数是0，也就是从服务端现有消息的最小偏移量开始，从头开始消费所有消息。
 
 但是，通常情况下，新的消费分组都是希望从最新的消息开始消费，`ComsumerConfig`提供了一个`setConsumeFromMaxOffset(boolean always)`方法来设置从最新位置开始消费。其中`always`参数表示是否每次消费者启动都从最新位置开始消费，这样就忽略了在消费者停止期间的消息。通常仅在测试的时候将`always`参数设置为true，以便每次测试最新的消息。除非你真的不需要消费者停止期间（比如重启间隔）的消息，否则不要将always设置为真。
 
-#订阅Topic
+## 订阅Topic
 创建了消费者之后，接下来我们需要订阅某些topic来消费处理。
-##MessageListener
+### MessageListener
 每个想消费的topic都必须提供一个消息处理器，用来处理该topic下的消息，这跟JMS里的`MessgaeListener`概念是一样的。`MessageListener`接口如下：
 
 ```java
@@ -112,7 +112,7 @@ public interface MessageListener {
 * `recieveMessages`接收到服务端的消息并做业务处理。
 * `getExecutor`用于提供给consumer处理这些消费使用的线程池，可以为null。
 
-#处理消息
+## 处理消息
 
 在`recieveMessages`处理每条你收到的消息，比如我可以简单地打印：
 
@@ -130,7 +130,7 @@ public interface MessageListener {
         }
 ```
 
-##并发处理
+### 并发处理
 
 前面在提到`ConsumerConfig`的`fetchRunnerCount`用来设定从服务端拉取数据的并发线程数目，默认是CPUs个。如果你的`MessageListener`的`getExecutor`方法返回null，也就是不提供一个线程池来处理消费，那么这些消息就会在抓取线程上处理，因此在多核机器上，这些消息其实也是并发被处理的，在单核机器上就是串行处理了（因为默认只有一个抓取线程）。
 
@@ -150,11 +150,11 @@ public Executor getExecutor(){
 * 当`getExecutor`返回null，处理消息是在抓取线程上执行，默认抓取线程数目等于你的CPU个数。如果你是多核机器，处理消息将是并发执行。
 * 当`getExecutor`返回一个线程池，消息处理将采用该线程池。
 
-###线程池繁忙
+### 线程池繁忙
 
 当线程池繁忙并且线程池的队列满的情况下，你可以采用不同的策略，比如默认的`AbortPolicy`，无论你采用什么策略，MetaQ的consumer都能保证只在消息被成功处理的情况下递增offset。
 
-##订阅和完成订阅
+## 订阅和完成订阅
 
 订阅消息通过`subscribe`方法即可：
 
@@ -184,14 +184,14 @@ consumer.subscribe("topic1",1024,messageListener1).subscribe("topic2",1024,messa
 
 当`completeSubscribe`正常完成的情况下，消费者将从zookeeper上查找到提供这些topic的服务器并建立TCP链接，然后启动抓取线程，按照maxSize的大小抓取消息，抓取后的消息解析出来后提交给消息处理器的`receiveMessages`方法处理。
 
-##回滚消息
+## 回滚消息
 MetaQ的Consumer会在两种情况下回滚一条消息并重试消费：
 * `recieveMessages`抛出任何运行时异常，都将导致消费回滚并重试。
 * 在消息处理过程中调用`Messgae.setRollbackOnly()`方法主动回滚消息。
 
 消息被回滚后将会尝试重新调用`recieveMessages`做消费，如果连续消费失败超过`maxFetchRetries`设定的阈值，将会调用拒绝处理器`RejectConsumptionHandler`来处理。
 
-##拒绝消费处理器
+## 拒绝消费处理器
 
 `RejectConsumptionHandler`是1.4.4才引入的新接口，它类似JDK5线程池中的`RejectedExecutionHandler`，用在当某条消息重复多次无法消费成功情况下的特殊处理。默认它有两个实现：
 
@@ -205,14 +205,14 @@ MetaQ的Consumer会在两种情况下回滚一条消息并重试消费：
 ```java
 consumer.setRejectConsumptionHandler(new SimpleMessageConsumer.DropPolicy());
 ```
-##错误处理
+## 错误处理
 通常来说，你应该将任何处理消息过程中产生的业务异常包装(使用try/cactch）为`RuntimeException`并重新抛出给MetaQ处理来回滚消息，除非你确认这些异常不应该导致消息再次重复消费。中断异常`InterruptException`可以简单地再次抛出响应。
 
-##中断处理
+## 中断处理
 
 消息处理器的`recieveMessages`方法应该可以响应中断，也就是说在处理线程被中断的情况下应该抛出`InterruptException`来响应。中断可能发生在consumer之间做重新负载均衡或者关闭的时候，正确的响应中断可以优雅地暂停或者停止处理线程的当前任务。关于线程中断的处理参阅《Java并发编程实践》一书。
 
-##消息过滤
+## 消息过滤
 
 从1.4.6版本开始，我们引入了新的`ConsumerMessageFilter`接口，用于消费者过滤消息，在某些场景下你可能只想消费一个topic下满足一定要求的消息：
 
@@ -264,7 +264,7 @@ public class AttributeMessageFilter implements ConsumerMessageFilter {
 
 那么`messageListener`将只接收符合条件的消息。
 
-#关闭
+## 关闭
 
 consumer同样使用shutdown方法来关闭：
 ```java
