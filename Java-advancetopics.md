@@ -37,7 +37,7 @@ group.log-processor=com.xxxx.MyMessageFilter
 * 配置server.ini，找到你想过滤的topic配置，添加`group.xxx=MyFilter`，其中`xxx`是你的消费分组名称，而`MyFilter`就是你的过滤器实现类名。
 * 重启Broker，过滤即时生效。
 
-## 消息去重
+#消息去重
 
 首先，MetaQ会尽量避免消息重复，每个topic的每个分区都只会被一个consumer消费，但是在consumer做负载均衡的过程中，可能因为consumer列表的变更，导致分区分配规则不一致，从而导致部分消息会被重复消费。这种情况可以通过下列手段来避免：
 
@@ -164,9 +164,9 @@ public class MemcachedMessageIdCache implements MessageIdCache {
 
 我们已经提供了`MysqlOffsetStorage`，你也可以实现其他数据库的offset存储，在`MessageListener.recieveMessages`方法接收消息的时候，你可以通过`SimpleFetchManager.currentTopicRegInfo`静态方法，获取当前消费消息的offset信息，并在一个事务里同时更新offset和消费消息。
 
-## 使用log4j扩展发送消息
+#使用log4j扩展发送消息
 参见 [使用Log4j发送消息](使用Log4j扩展发送消息)
-## 使用MetaQ作为twitter storm数据源
+#使用MetaQ作为twitter storm数据源
 
 Maven引用MetaQ storm spout:
 ```xml
@@ -303,4 +303,4 @@ public class StringScheme implements Scheme {
 
 Topology需要配置订阅的`topic`和`fetchSize`，最终提交到storm集群。
 
-## 发送顺序消息
+#发送顺序消息
